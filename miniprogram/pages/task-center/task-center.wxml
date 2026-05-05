@@ -1,0 +1,73 @@
+<view class="task-center-container">
+  <view wx:if="{{!hasRoute}}" class="no-route">
+    <text class="no-route-icon">🚶</text>
+    <text class="no-route-title">还没有选择路线</text>
+    <text class="no-route-desc">请先选择一条路线开始研学之旅</text>
+    <button class="go-route-btn" bindtap="goHome">去选择路线</button>
+  </view>
+
+  <view wx:else class="task-content">
+    <view class="progress-header">
+      <view class="route-info">
+        <text class="route-title">{{route.title}}</text>
+        <text class="route-progress">第 {{currentLocationIndex + 1}} 站 / 共 {{route.locations.length}} 站</text>
+      </view>
+      <view class="character-tag">
+        <text class="character-icon">👤</text>
+        <text class="character-name">{{character && character.name || ''}}</text>
+      </view>
+    </view>
+
+    <view class="location-card">
+      <view class="location-header">
+        <view class="location-marker">📍</view>
+        <view class="location-info">
+          <text class="location-name">{{currentLocation && currentLocation.name || ''}}</text>
+          <text class="location-status">已到达</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="background-card">
+      <text class="background-title">📖 背景介绍</text>
+      <text class="background-content">{{tasks && tasks.background || '暂无背景介绍'}}</text>
+    </view>
+
+    <view class="tasks-card">
+      <view class="task-item">
+        <text class="task-icon">�</text>
+        <view class="task-content">
+          <text class="task-title">角色任务</text>
+          <text class="task-desc">{{tasks && tasks.characterTasks && character && tasks.characterTasks[character.id] || '暂无角色任务'}}</text>
+        </view>
+      </view>
+      <view class="task-item">
+        <text class="task-icon">�</text>
+        <view class="task-content">
+          <text class="task-title">集体任务</text>
+          <text class="task-desc">{{tasks && tasks.collective || '暂无任务'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="quiz-btn" bindtap="handleQuiz">
+      <text class="quiz-icon">❓</text>
+      <text class="quiz-text">问答答题</text>
+    </button>
+
+    <view class="progress-bar-section">
+      <view class="progress-label">
+        <text>任务进度</text>
+        <text>{{progressPercentage}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercentage}}%"></view>
+      </view>
+    </view>
+
+    <button class="next-btn" bindtap="handleNext">
+      <text class="next-icon">🗺️</text>
+      <text class="next-text">{{isLastLocation ? '完成研学' : '导航到下一站'}}</text>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,75 @@
+<view class="route-detail-container">
+  <view class="route-cover">
+    <view class="cover-placeholder" style="background-color: {{route.color}}">
+      <text class="cover-icon">🗺️</text>
+    </view>
+    <view class="cover-content">
+      <text class="cover-title">{{route.title}}</text>
+      <view class="cover-meta">
+        <text class="meta-item">📍 {{route.locationCount}}个点位</text>
+        <text class="meta-divider">|</text>
+        <text class="meta-item">⏱️ {{route.estimatedTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="section">
+      <text class="section-title">难度评级</text>
+      <view class="stars">
+        <text 
+          wx:for="5" 
+          wx:key="index" 
+          class="star"
+          style="color: {{index < route.difficulty ? '#FFD700' : '#E0E0E0'}};"
+        >★</text>
+        <text class="difficulty-text">{{route.difficulty === 5 ? '难度较高' : route.difficulty === 4 ? '难度适中' : '难度较低'}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">路线地图</text>
+      <view class="map-container">
+        <view 
+          wx:for="{{route.locations}}" 
+          wx:key="id" 
+          class="location-item"
+        >
+          <view class="location-index">{{index + 1}}</view>
+          <view wx:if="{{index < route.locations.length - 1}}" class="location-line"></view>
+          <view class="location-info">
+            <text class="location-name">{{item.name}}</text>
+            <text wx:if="{{item.transportMode}}" class="location-transport">{{item.transportMode}} · {{item.transportTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">路线背景</text>
+      <text class="description">{{route.description}}</text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">可选角色（{{route.characterCount}}人）</text>
+      <view class="characters-grid">
+        <view 
+          wx:for="{{route.characters}}" 
+          wx:key="id" 
+          class="character-item"
+        >
+          <view class="character-avatar">{{item.avatar}}</view>
+          <text class="character-name">{{item.name}}</text>
+          <text class="character-skill">{{item.skill}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="completed-count">
+        <text>已有 <text class="count-value">{{route.completedCount}}</text> 人完成</text>
+      </view>
+      <button class="start-btn" bindtap="goCharacterSelect">开始研学</button>
+    </view>
+  </view>
+</view>

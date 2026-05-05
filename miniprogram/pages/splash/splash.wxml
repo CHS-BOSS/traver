@@ -1,0 +1,10 @@
+<view class="splash-container">
+  <view class="logo-wrapper">
+    <view class="logo-circle">
+      <text class="logo-icon">🗺️</text>
+    </view>
+  </view>
+  <text class="title">游点红</text>
+  <text class="subtitle">传承红色基因，追寻革命足迹</text>
+  <view class="loading-text">加载中...</view>
+</view>

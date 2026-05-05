@@ -1,0 +1,61 @@
+<view class="home-container">
+  <view class="header">
+    <view class="header-content">
+      <text class="header-title">游点红</text>
+      <view class="header-right">
+        <view class="points-display">
+          <text class="points-icon">⭐</text>
+          <text class="points-value">{{userData.points || 0}}</text>
+        </view>
+        <view class="logout-btn" bindtap="handleLogout">
+          <text>登出</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="section">
+      <text class="section-title">三条红色研学路线</text>
+      <view class="routes-grid">
+        <view 
+          wx:for="{{routes}}" 
+          wx:key="id" 
+          class="route-card" 
+          bindtap="goRouteDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="route-color-bar" style="background-color: {{item.color}}"></view>
+          <view class="route-info">
+            <text class="route-title">{{item.titlePart1}}</text>
+            <text class="route-subtitle">{{item.titlePart2}}</text>
+            <view class="route-meta">
+              <text class="meta-item">{{item.locationCount}}点位</text>
+              <text class="meta-divider">|</text>
+              <text class="meta-item">{{item.estimatedTime}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">热门推荐</text>
+      <view class="hot-list">
+        <view 
+          wx:for="{{routes}}" 
+          wx:key="id" 
+          class="hot-item"
+          bindtap="goRouteDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="hot-info">
+            <text class="hot-title">{{item.titlePart1}}</text>
+            <text class="hot-count">本周完成{{item.completedCount}}人</text>
+          </view>
+          <text class="hot-icon">🔥</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

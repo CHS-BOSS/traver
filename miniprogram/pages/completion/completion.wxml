@@ -1,0 +1,72 @@
+<view class="completion-container">
+  <view class="success-header">
+    <view class="trophy-icon">🏆</view>
+    <text class="success-title">恭喜完成研学！</text>
+    <text class="success-desc">你成功完成了所有点位的任务</text>
+  </view>
+
+  <view class="certificate-card">
+    <view class="certificate-header">
+      <text class="certificate-title">红色研学证书</text>
+    </view>
+    <view class="certificate-content">
+      <text class="route-name">{{route.title}}</text>
+      <view class="certificate-info">
+        <view class="info-item">
+          <text class="info-label">学员：</text>
+          <text class="info-value">{{userData.name}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">角色：</text>
+          <text class="info-value">{{character && character.name || ''}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">日期：</text>
+          <text class="info-value">{{currentDate}}</text>
+        </view>
+      </view>
+      <view class="certificate-seal">
+        <text>游点红认证</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="achievements-card">
+    <text class="achievements-title">获得成就</text>
+    
+    <view class="achievement-item">
+      <view class="achievement-icon">🏅</view>
+      <view class="achievement-info">
+        <text class="achievement-name">获得勋章</text>
+        <text class="achievement-value">{{medalName}}</text>
+      </view>
+    </view>
+    
+    <view class="achievement-item">
+      <view class="achievement-icon">⭐</view>
+      <view class="achievement-info">
+        <text class="achievement-name">获得积分</text>
+        <text class="achievement-value">+100 积分</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="action-btn secondary" bindtap="handleShare">
+      <text>📤</text>
+      <text>分享海报</text>
+    </button>
+    <button class="action-btn secondary" bindtap="handleSave">
+      <text>📥</text>
+      <text>保存证书</text>
+    </button>
+    <button class="action-btn primary" bindtap="handleContinue">
+      <text>➡️</text>
+      <text>继续研学</text>
+    </button>
+    <button class="action-btn primary" bindtap="goHome">
+      <text>🏠</text>
+      <text>返回首页</text>
+    </button>
+  </view>
+</view>

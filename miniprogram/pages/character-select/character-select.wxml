@@ -1,0 +1,32 @@
+<view class="character-select-container">
+  <view class="section">
+    <text class="route-title">{{route.title}}</text>
+    <text class="route-hint">请选择一个角色开始研学之旅</text>
+  </view>
+
+  <view class="characters-list">
+    <view 
+      wx:for="{{route.characters}}" 
+      wx:key="id" 
+      class="character-card {{selectedCharacter && selectedCharacter.id === item.id ? 'selected' : ''}}"
+      bindtap="selectCharacter"
+      data-character="{{item}}"
+    >
+      <view class="character-avatar-wrapper">
+        <text class="character-avatar">{{item.avatar}}</text>
+        <view wx:if="{{selectedCharacter && selectedCharacter.id === item.id}}" class="selected-mark">✓</view>
+      </view>
+      <view class="character-info">
+        <text class="character-name">{{item.name}}</text>
+        <text class="character-skill">{{item.skill}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button 
+    class="confirm-btn {{!selectedCharacter ? 'disabled' : ''}}"
+    bindtap="handleConfirm"
+  >
+    确认选择
+  </button>
+</view>

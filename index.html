@@ -1,0 +1,1798 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>游点红</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#C41E3A',
+            secondary: '#D4AF37',
+            tertiary: '#2E5A4C',
+            dark: '#333333',
+            light: '#F5F5F5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-in-out',
+            'slide-up': 'slideUp 0.5s ease-in-out',
+            'pulse-slow': 'pulse 3s infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .card-shadow {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .route-card {
+        transition: all 0.3s ease;
+      }
+      .route-card:hover {
+        transform: translateY(-5px);
+      }
+      .swiper-pagination-bullet {
+        width: 8px;
+        height: 8px;
+        display: inline-block;
+        border-radius: 50%;
+        background: #fff;
+        opacity: 0.5;
+        margin: 0 4px;
+      }
+      .swiper-pagination-bullet-active {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light font-sans text-dark">
+  <!-- 启动页 -->
+  <div id="splash-screen" class="fixed inset-0 bg-primary flex flex-col items-center justify-center z-50">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/59f8c880e732448cafec63217f7dfbc8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260504000332B3A91B0BC69D2B3BFEA7&amp;rrcfp=f06b921b&amp;x-expires=1780416338&amp;x-signature=K7Hwt06%2Bb%2BHaZvHMnKs09vhULm0%3D" alt="游点红" class="w-48 h-48 animate-pulse-slow">
+    <h1 class="text-white text-3xl font-bold mt-6">游点红</h1>
+    <p class="text-white text-lg mt-2">传承红色基因，追寻革命足迹</p>
+    <div class="mt-8 flex items-center">
+      <div class="w-64 h-2 bg-white bg-opacity-30 rounded-full overflow-hidden">
+        <div id="loading-bar" class="h-full bg-white rounded-full w-0 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 登录页面 -->
+  <div id="login-page" class="fixed inset-0 bg-primary flex flex-col items-center justify-center z-40 hidden">
+    <div class="w-full max-w-md px-6">
+      <div class="text-center mb-8">
+        <h1 class="text-white text-4xl font-bold mb-2">游点红</h1>
+        <p class="text-white text-lg opacity-80">传承红色基因，追寻革命足迹</p>
+      </div>
+      
+      <!-- 登录表单 -->
+      <div id="login-form" class="bg-white rounded-2xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold text-center mb-6 text-dark">登录</h2>
+        
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-gray-700 mb-2">用户名</label>
+          <input type="text" id="login-username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="请输入用户名">
+        </div>
+        
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+          <input type="password" id="login-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="请输入密码">
+        </div>
+        
+        <button id="login-btn" class="w-full bg-primary text-white py-3 rounded-lg font-bold text-lg hover:opacity-90 transition-opacity">
+          登录
+        </button>
+        
+        <p class="text-center text-sm text-gray-500 mt-4">
+          还没有账号？<a href="javascript:void(0)" id="to-register-btn" class="text-primary font-medium">去注册</a>
+        </p>
+      </div>
+      
+      <!-- 注册表单 -->
+      <div id="register-form" class="bg-white rounded-2xl shadow-xl p-8 hidden">
+        <h2 class="text-2xl font-bold text-center mb-6 text-dark">注册</h2>
+        
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-gray-700 mb-2">用户名</label>
+          <input type="text" id="register-username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="请输入用户名">
+        </div>
+        
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+          <input type="password" id="register-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="请输入密码">
+        </div>
+        
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">确认密码</label>
+          <input type="password" id="register-confirm-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="请再次输入密码">
+        </div>
+        
+        <button id="register-btn" class="w-full bg-primary text-white py-3 rounded-lg font-bold text-lg hover:opacity-90 transition-opacity">
+          注册
+        </button>
+        
+        <p class="text-center text-sm text-gray-500 mt-4">
+          已有账号？<a href="javascript:void(0)" id="to-login-btn" class="text-primary font-medium">去登录</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主容器 -->
+  <div id="app" class="max-w-md mx-auto bg-white min-h-screen pb-16 relative hidden">
+    <!-- 首页 -->
+    <div id="home-page" class="page active">
+      <!-- 顶部栏 -->
+      <header class="bg-primary text-white p-4 shadow-md">
+        <div class="flex justify-between items-center">
+          <h1 class="text-xl font-bold">游点红</h1>
+          <button class="text-white">
+            <i class="fa fa-user-circle-o text-xl"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- 轮播图 -->
+      <div class="relative">
+        <div id="carousel" class="overflow-hidden">
+          <div class="carousel-inner flex transition-transform duration-500" style="transform: translateX(0%);">
+            <div class="carousel-item w-full flex-shrink-0">
+              <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/dad94dbb245a41e48e7bd74c0fe66e3a~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=202605040012455D7B5A1965BE4EF11E62&amp;rrcfp=e75484ac&amp;x-expires=1778429566&amp;x-signature=YI%2BrBoUzIgiLbCaVowWMKKH14Mw%3D" alt="路线一" class="w-full h-48 object-cover">
+
+            </div>
+            <div class="carousel-item w-full flex-shrink-0">
+              <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f83e34bbec624f6cb3aa31bf1b830409~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260504001311481E7F62439E38F9C99C&amp;rrcfp=e75484ac&amp;x-expires=1778429591&amp;x-signature=3hWowPVE3LFQFs2P8wkQfZNy26o%3D" alt="路线二" class="w-full h-48 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 p-3">
+                <h3 class="text-white font-bold text-lg">
+</h3>
+                <p class="text-white text-sm">
+</p>
+              </div>
+            </div>
+            <div class="carousel-item w-full flex-shrink-0">
+              <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/81e7b0b0a0eb48f99649a38255469aae~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260504001341B6E97E79FA7E48F70170&amp;rrcfp=e75484ac&amp;x-expires=1778429622&amp;x-signature=nZalbNVFvwDPpsPsDV2Q9Aneekc%3D" alt="路线三" class="w-full h-48 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 p-3">
+                <h3 class="text-white font-bold text-lg">
+</h3>
+                <p class="text-white text-sm">
+</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-pagination absolute bottom-12 left-0 right-0 flex justify-center">
+          <span class="swiper-pagination-bullet swiper-pagination-bullet-active" data-index="0"></span>
+          <span class="swiper-pagination-bullet" data-index="1"></span>
+          <span class="swiper-pagination-bullet" data-index="2"></span>
+        </div>
+      </div>
+
+      <!-- 路线选择 -->
+      <section class="p-4">
+        <h2 class="text-xl font-bold mb-4">三条红色研学路线</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <!-- 路线一 -->
+          <div class="route-card bg-white rounded-lg overflow-hidden card-shadow" data-route="route_01">
+            <div class="h-2 bg-primary"></div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg">路线一</h3>
+              <p class="text-sm text-gray-600 mt-1">热血铸忠魂，革命启新程</p>
+              <div class="flex justify-between mt-3">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">3点位</span>
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">3-4小时</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 路线二 -->
+          <div class="route-card bg-white rounded-lg overflow-hidden card-shadow" data-route="route_02">
+            <div class="h-2 bg-secondary"></div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg">路线二</h3>
+              <p class="text-sm text-gray-600 mt-1">东征燃星火，起义续征程</p>
+              <div class="flex justify-between mt-3">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">5点位</span>
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">4-5小时</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 路线三 -->
+          <div class="route-card bg-white rounded-lg overflow-hidden card-shadow col-span-2" data-route="route_03">
+            <div class="h-2 bg-tertiary"></div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg">路线三</h3>
+              <p class="text-sm text-gray-600 mt-1">隐秘传星火，古道续荣光</p>
+              <div class="flex justify-between mt-3">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">4点位</span>
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">3-4小时</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 热门推荐 -->
+      <section class="p-4">
+        <h2 class="text-xl font-bold mb-4">热门推荐</h2>
+        <div class="bg-gray-50 rounded-lg p-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="font-bold">路线一</span>
+              <p class="text-sm text-gray-600">本周完成0人</p>
+            </div>
+            <div class="text-secondary">
+              <i class="fa fa-fire text-xl"></i>
+            </div>
+          </div>
+          <div class="h-px bg-gray-200 my-3"></div>
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="font-bold">路线二</span>
+              <p class="text-sm text-gray-600">本周完成0人</p>
+            </div>
+            <div class="text-secondary">
+              <i class="fa fa-fire text-xl"></i>
+            </div>
+          </div>
+          <div class="h-px bg-gray-200 my-3"></div>
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="font-bold">路线三</span>
+              <p class="text-sm text-gray-600">本周完成0人</p>
+            </div>
+            <div class="text-secondary">
+              <i class="fa fa-fire text-xl"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 路线详情页 -->
+    <div id="route-detail-page" class="page hidden">
+      <header class="bg-primary text-white p-4 shadow-md flex items-center">
+        <button class="back-btn mr-4">
+          <i class="fa fa-arrow-left text-xl"></i>
+        </button>
+        <h1 class="text-xl font-bold">路线详情</h1>
+      </header>
+      
+      <div class="route-detail-content p-4">
+        <!-- 路线详情内容将通过JavaScript动态加载 -->
+      </div>
+    </div>
+
+    <!-- 角色选择页 -->
+    <div id="character-select-page" class="page hidden">
+      <header class="bg-primary text-white p-4 shadow-md flex items-center">
+        <button class="back-btn mr-4">
+          <i class="fa fa-arrow-left text-xl"></i>
+        </button>
+        <h1 class="text-xl font-bold">选择角色</h1>
+      </header>
+      
+      <div class="character-select-content p-4">
+        <div class="mb-4">
+          <h2 id="selected-route-title" class="text-xl font-bold"></h2>
+          <p class="text-sm text-gray-600">请选择一个角色开始研学之旅</p>
+        </div>
+        
+        <div id="characters-container" class="grid grid-cols-2 gap-4">
+          <!-- 角色卡片将通过JavaScript动态加载 -->
+        </div>
+        
+        <div class="mt-8">
+          <button id="confirm-character-btn" class="w-full bg-primary text-white py-3 rounded-lg font-bold disabled:bg-gray-300 disabled:cursor-not-allowed" disabled="">
+            确认选择
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 完成页面 -->
+    <div id="completion-page" class="page hidden">
+      <header class="bg-primary text-white p-4 shadow-md flex items-center">
+        <button class="back-btn mr-4">
+          <i class="fa fa-arrow-left text-xl"></i>
+        </button>
+        <h1 class="text-xl font-bold">研学完成</h1>
+      </header>
+      
+      <div class="completion-content p-4">
+        <div class="text-center mb-6">
+          <div class="inline-block bg-yellow-100 rounded-full p-2">
+            <i class="fa fa-trophy text-4xl text-yellow-500"></i>
+          </div>
+          <h2 class="text-2xl font-bold mt-4">恭喜完成研学！</h2>
+          <p class="text-gray-600">你成功完成了所有点位的任务</p>
+        </div>
+        
+        <!-- 证书展示 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+          <div class="bg-primary p-4 text-white text-center">
+            <h3 class="text-xl font-bold">红色研学证书</h3>
+          </div>
+          <div class="p-6 text-center">
+            <h2 id="certificate-route-title" class="text-2xl font-bold mb-4"></h2>
+            <div class="mb-4">
+              <p class="text-gray-600">学员：<span id="certificate-user-name">游客</span></p>
+              <p class="text-gray-600">角色：<span id="certificate-character-name"></span></p>
+              <p class="text-gray-600">日期：<span id="certificate-date"></span></p>
+            </div>
+            <div class="mt-6">
+              <div class="inline-block border-t border-gray-300 pt-2">
+                <p class="italic text-gray-500">游点红认证</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 获得的勋章和积分 -->
+        <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+          <h3 class="font-bold mb-3">获得成就</h3>
+          
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center">
+              <i class="fa fa-medal text-yellow-500 text-xl"></i>
+            </div>
+            <div class="ml-3">
+              <p class="font-medium">获得勋章</p>
+              <p id="earned-medal-name" class="text-primary"></p>
+            </div>
+          </div>
+          
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+              <i class="fa fa-star text-blue-500 text-xl"></i>
+            </div>
+            <div class="ml-3">
+              <p class="font-medium">获得积分</p>
+              <p id="earned-points" class="text-primary"></p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 操作按钮 -->
+        <div class="grid grid-cols-2 gap-4">
+          <button id="share-certificate-btn" class="bg-white border border-primary text-primary py-3 rounded-lg font-bold flex items-center justify-center">
+            <i class="fa fa-share-alt mr-2"></i>
+            分享海报
+          </button>
+          <button id="save-certificate-btn" class="bg-white border border-primary text-primary py-3 rounded-lg font-bold flex items-center justify-center">
+            <i class="fa fa-download mr-2"></i>
+            保存证书
+          </button>
+          <button id="continue-study-btn" class="bg-white border border-primary text-primary py-3 rounded-lg font-bold flex items-center justify-center">
+            <i class="fa fa-arrow-right mr-2"></i>
+            继续研学
+          </button>
+          <button id="back-home-btn" class="bg-primary text-white py-3 rounded-lg font-bold flex items-center justify-center">
+            <i class="fa fa-home mr-2"></i>
+            返回首页
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 任务中心页面 -->
+    <div id="task-center-page" class="page hidden">
+      <header class="bg-primary text-white p-4 shadow-md">
+        <div class="flex justify-between items-center">
+          <h1 class="text-xl font-bold">任务中心</h1>
+          <div class="flex items-center">
+            <i class="fa fa-star text-yellow-300 mr-1"></i>
+            <span id="user-points">0</span>
+          </div>
+        </div>
+      </header>
+      
+      <div class="task-center-content p-4">
+        <!-- 当前路线和角色信息 -->
+        <div class="bg-gray-50 rounded-lg p-4 mb-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h2 id="current-route-name" class="font-bold"></h2>
+              <p class="text-sm text-gray-600">第 <span id="current-location-index">1</span> 站 / 共 <span id="total-locations">3</span> 站</p>
+            </div>
+            <div class="flex items-center">
+              <span class="text-sm bg-primary text-white px-2 py-1 rounded-full">
+                <i class="fa fa-user mr-1"></i>
+                <span id="current-character-name"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 当前点位信息 -->
+        <div class="bg-white rounded-lg shadow-sm p-4 mb-4">
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">
+              <i class="fa fa-map-marker"></i>
+            </div>
+            <div class="ml-3">
+              <h3 id="current-location-name" class="font-bold"></h3>
+              <p class="text-xs text-green-600"><i class="fa fa-check-circle"></i> 已到达</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 任务内容 -->
+        <div class="bg-white rounded-lg shadow-sm p-4 mb-4">
+          <h3 class="font-bold mb-2 flex items-center">
+            <i class="fa fa-file-text-o text-primary mr-2"></i>
+            集体任务
+          </h3>
+          <p id="collective-task" class="text-sm bg-gray-50 p-3 rounded"></p>
+          
+          <h3 class="font-bold mb-2 mt-4 flex items-center">
+            <i class="fa fa-user-circle-o text-primary mr-2"></i>
+            个人任务
+          </h3>
+          <p id="personal-task" class="text-sm bg-gray-50 p-3 rounded"></p>
+        </div>
+        
+        <!-- 互动功能按钮 -->
+        <div class="grid grid-cols-1 gap-4 mb-4">
+          <button class="interactive-btn bg-white shadow-sm rounded-lg p-4 flex flex-col items-center justify-center" data-type="quiz">
+            <i class="fa fa-question-circle text-2xl text-primary mb-2"></i>
+            <span class="text-sm">问答答题</span>
+          </button>
+        </div>
+        
+        <!-- 进度条 -->
+        <div class="mb-6">
+          <div class="flex justify-between text-xs text-gray-600 mb-1">
+            <span>任务进度</span>
+            <span id="progress-percentage">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div id="progress-bar" class="bg-primary h-2 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        
+        <!-- 下一站导航按钮 -->
+        <button id="next-location-btn" class="w-full bg-primary text-white py-3 rounded-lg font-bold flex items-center justify-center">
+          <i class="fa fa-map-o mr-2"></i>
+          <span>导航到下一站</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 我的页面 -->
+    <div id="profile-page" class="page hidden">
+      <header class="bg-primary text-white p-4 shadow-md">
+        <div class="flex justify-between items-center">
+          <h1 class="text-xl font-bold">我的</h1>
+          <button>
+            <i class="fa fa-cog text-xl"></i>
+          </button>
+        </div>
+      </header>
+      
+      <div class="profile-content p-4">
+        <!-- 用户信息 -->
+        <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+          <div class="flex items-center">
+            <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center text-2xl">
+              <i class="fa fa-user"></i>
+            </div>
+            <div class="ml-4">
+              <h2 id="profile-user-name" class="font-bold text-lg">游客</h2>
+              <p class="text-sm text-gray-600">已完成 <span id="completed-routes-count">0</span> 条路线</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 我的积分 -->
+        <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center">
+              <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
+                <i class="fa fa-star text-yellow-500"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-gray-600">我的积分</p>
+                <p id="profile-points" class="font-bold">0</p>
+              </div>
+            </div>
+            <button class="text-primary">
+              <i class="fa fa-exchange"></i> 兑换
+            </button>
+          </div>
+        </div>
+        
+        <!-- 我的勋章墙 -->
+        <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+          <h3 class="font-bold mb-4">我的勋章墙</h3>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="medal-card bg-gray-50 rounded-lg p-3 text-center">
+              <div class="w-12 h-12 rounded-full bg-gray-200 mx-auto flex items-center justify-center">
+                <i class="fa fa-lock text-gray-400"></i>
+              </div>
+              <p class="text-xs mt-2">忠烈传承者</p>
+              <p class="text-xs text-gray-500">路线一</p>
+            </div>
+            <div class="medal-card bg-gray-50 rounded-lg p-3 text-center">
+              <div class="w-12 h-12 rounded-full bg-gray-200 mx-auto flex items-center justify-center">
+                <i class="fa fa-lock text-gray-400"></i>
+              </div>
+              <p class="text-xs mt-2">东征星火</p>
+              <p class="text-xs text-gray-500">路线二</p>
+            </div>
+            <div class="medal-card bg-gray-50 rounded-lg p-3 text-center">
+              <div class="w-12 h-12 rounded-full bg-gray-200 mx-auto flex items-center justify-center">
+                <i class="fa fa-lock text-gray-400"></i>
+              </div>
+              <p class="text-xs mt-2">隐秘交通员</p>
+              <p class="text-xs text-gray-500">路线三</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 功能列表 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+          <div class="flex items-center justify-between p-4 border-b border-gray-100">
+            <div class="flex items-center">
+              <i class="fa fa-shopping-bag text-primary mr-3"></i>
+              <span>我的订单</span>
+            </div>
+            <i class="fa fa-angle-right text-gray-400"></i>
+          </div>
+          <div class="flex items-center justify-between p-4 border-b border-gray-100">
+            <div class="flex items-center">
+              <i class="fa fa-map-marker text-primary mr-3"></i>
+              <span>我的足迹</span>
+            </div>
+            <i class="fa fa-angle-right text-gray-400"></i>
+          </div>
+          <div class="flex items-center justify-between p-4 border-b border-gray-100">
+            <div class="flex items-center">
+              <i class="fa fa-users text-primary mr-3"></i>
+              <span>邀请好友</span>
+            </div>
+            <i class="fa fa-angle-right text-gray-400"></i>
+          </div>
+          <div class="flex items-center justify-between p-4">
+            <div class="flex items-center">
+              <i class="fa fa-comment text-primary mr-3"></i>
+              <span>意见反馈</span>
+            </div>
+            <i class="fa fa-angle-right text-gray-400"></i>
+          </div>
+        </div>
+        
+        <!-- 退出登录按钮 -->
+        <button id="logout-btn" class="w-full bg-red-500 text-white py-3 rounded-lg font-bold flex items-center justify-center">
+          <i class="fa fa-sign-out mr-2"></i>
+          退出登录
+        </button>
+      </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around items-center h-16 max-w-md mx-auto z-10">
+      <button class="nav-btn active flex flex-col items-center justify-center w-1/3" data-target="home-page">
+        <i class="fa fa-home text-xl"></i>
+        <span class="text-xs mt-1">首页</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center w-1/3" data-target="task-center-page">
+        <i class="fa fa-flag-checkered text-xl"></i>
+        <span class="text-xs mt-1">任务</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center w-1/3" data-target="profile-page">
+        <i class="fa fa-user text-xl"></i>
+        <span class="text-xs mt-1">我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // 用户数据模板
+    function getDefaultUserData() {
+      return {
+        currentRoute: null,
+        selectedCharacter: null,
+        points: 0,
+        currentLocationIndex: 0,
+        completedTasks: [],
+        completedRoutes: [],
+        medals: [],
+        name: ""
+      };
+    }
+    
+    let userData = getDefaultUserData();
+
+    // 任务数据
+    const taskData = {
+      "route_01": {
+        "loc_01_01": {
+          collective: "集体完成鞠躬致敬仪式",
+          personal: {
+            "char_01_01": "寻找3位英烈姓名",
+            "char_01_02": "撰写缅怀标语并宣讲",
+            "char_01_03": "记住历史信息",
+            "char_01_04": "了解东征军在潮汕地区的战斗历史",
+            "char_01_05": "记录忠烈祠内关于工农运动的历史事件",
+            "char_01_06": "整理忠烈祠内的历史文献资料"
+          },
+          quiz: {
+            question: "忠烈祠是为了纪念什么而建的？",
+            options: ["抗日英烈", "东征将士", "起义烈士", "地下党员"],
+            answer: "A"
+          }
+        },
+        "loc_01_02": {
+          collective: "两两结对互讲革命故事",
+          personal: {
+            "char_01_01": "寻找杨石魂与你家族先辈的历史联系",
+            "char_01_02": "收集杨石魂关于青年运动的思想和主张",
+            "char_01_03": "将情报传递给革命史官",
+            "char_01_04": "研究杨石魂与东征军的关系",
+            "char_01_05": "记录杨石魂对工农运动的支持和领导",
+            "char_01_06": "整理杨石魂的生平文献资料"
+          },
+          quiz: {
+            question: "杨石魂在潮汕革命中的主要贡献是什么？",
+            options: ["领导东征战役", "创建潮汕党组织", "指挥南昌起义", "建立红色交通线"],
+            answer: "B"
+          }
+        },
+        "loc_01_03": {
+          collective: "全体参与'红色问答'，答对题目可盖章",
+          personal: {
+            "char_01_01": "寻找东征军中的英烈故事和感人瞬间",
+            "char_01_02": "收集东征军宣传工作的历史资料",
+            "char_01_03": "了解东征军与地下交通线的协作关系",
+            "char_01_04": "研究东征军的组织结构和作战策略",
+            "char_01_05": "记录东征军与当地工农群众的互动",
+            "char_01_06": "整理东征军的历史文献和照片资料"
+          },
+          quiz: {
+            question: "东征军在潮汕地区的主要革命活动是什么？",
+            options: ["建立苏维埃政权", "传播革命思想，推动工农运动", "开展抗日战争", "建立地下交通线"],
+            answer: "B"
+          }
+        }
+      },
+      "route_02": {
+        "loc_02_01": {
+          collective: "参观东征军革命史迹陈列馆，了解东征军的历史背景和革命意义",
+          personal: {
+            "char_02_01": "研究东征军的政治工作内容和方法",
+            "char_02_02": "了解东征军的通讯系统和密码传递方式",
+            "char_02_03": "收集东征军与行政公署的往来文件",
+            "char_02_04": "记录东征军对商业活动的影响",
+            "char_02_05": "寻找东征军中的地下党员活动线索",
+            "char_02_06": "了解东征军与桂园的历史联系",
+            "char_02_07": "记录东征军发动工农群众的事迹",
+            "char_02_08": "收集东征军的新闻报道和宣传材料"
+          }
+        },
+        // 其他点位任务...
+      },
+      "route_03": {
+        "loc_03_01": {
+          collective: "参观中法药房旧址，了解其作为红色交通站的历史作用",
+          personal: {
+            "char_03_01": "研究交通站的组织架构和工作流程",
+            "char_03_02": "了解情报收集和传递的方法",
+            "char_03_03": "熟悉交通线护送人员的工作内容",
+            "char_03_04": "学习药房掩护工作的技巧和方法",
+            "char_03_05": "了解铁路工人在革命中的贡献",
+            "char_03_06": "记录码头工人参与革命活动的事迹",
+            "char_03_07": "收集和整理红色交通线的历史档案"
+          }
+        },
+        // 其他点位任务...
+      }
+    };
+
+    // 模拟数据
+    const routeData = [
+      {
+        id: "route_01",
+        title: "热血铸忠魂，革命启新程",
+        color: "#C41E3A",
+        coverImage: "https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e5e9711327c54091aff58149e95de0a4~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260504000332B3A91B0BC69D2B3BFEA7&rrcfp=f06b921b&x-expires=1780416281&x-signature=womjBztiVll65ZjzH%2F%2FkAhhAz6k%3D",
+        totalDistance: "约5公里（含公交骑行）",
+        estimatedTime: "3-4小时",
+        locationCount: 3,
+        characterCount: 6,
+        difficulty: 4,
+        description: "本路线聚焦潮汕抗日英烈与早期革命先驱事迹，通过参观忠烈祠、杨石魂纪念馆和东征军革命史迹陈列馆，深入了解潮汕地区革命历史，缅怀革命先烈的英勇事迹。",
+        locations: [
+          {
+            id: "loc_01_01",
+            name: "忠烈祠",
+            type: "起点",
+            nextLocation: "loc_01_02",
+            transportMode: "公交",
+            transportTime: "30分钟",
+            background: "忠烈祠坐落于汕头市中山公园内，始建于1934年，是为纪念在抗日战争中牺牲的潮汕英烈而建。祠内供奉着数百位抗日英烈的牌位，记录着他们为民族独立和人民解放事业英勇献身的光辉事迹。这里是潮汕地区重要的爱国主义教育基地，承载着深厚的红色历史记忆。"
+          },
+          {
+            id: "loc_01_02",
+            name: "杨石魂纪念馆",
+            type: "中间点",
+            nextLocation: "loc_01_03",
+            transportMode: "骑行",
+            transportTime: "14分钟",
+            background: "【剧情任务】地下交通员与革命史官需配对完成任务：交通员需要将收集到的情报安全传递给革命史官，在传递过程中需使用暗语和暗号。请两组人马相互配合，完成情报交接任务。"
+          },
+          {
+            id: "loc_01_03",
+            name: "东征军革命史迹陈列馆",
+            type: "终点",
+            transportMode: "",
+            transportTime: "",
+            background: "【任务】全体参与'红色问答'挑战，答对题目可获得红色研学印章！"
+          }
+        ],
+        characters: [
+          {
+            id: "char_01_01",
+            name: "抗日英烈后人",
+            avatar: "👤",
+            skill: "能够获取更多英烈事迹细节"
+          },
+          {
+            id: "char_01_02",
+            name: "青年学生革命者",
+            avatar: "👤",
+            skill: "擅长收集和分析情报"
+          },
+          {
+            id: "char_01_03",
+            name: "地下交通员",
+            avatar: "👤",
+            skill: "熟悉路线，可获得交通提示"
+          },
+          {
+            id: "char_01_04",
+            name: "东征军文职战士",
+            avatar: "👤",
+            skill: "了解军事历史背景"
+          },
+          {
+            id: "char_01_05",
+            name: "潮汕工农代表",
+            avatar: "👤",
+            skill: "擅长与当地群众交流"
+          },
+          {
+            id: "char_01_06",
+            name: "革命史官",
+            avatar: "👤",
+            skill: "能够解读历史文献"
+          }
+        ],
+        completedCount: 0
+      },
+      {
+        id: "route_02",
+        title: "东征燃星火，起义续征程",
+        color: "#D4AF37",
+        coverImage: "https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/86145ad404954bbda863a79132983ea5~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260504000332B3A91B0BC69D2B3BFEA7&rrcfp=f06b921b&x-expires=1780416278&x-signature=5xjt9%2FbfPbRzoevFlkGTomPMvPI%3D",
+        totalDistance: "约2.5公里（全程骑行+步行）",
+        estimatedTime: "4-5小时",
+        locationCount: 5,
+        characterCount: 8,
+        difficulty: 3,
+        description: "本路线以东征和南昌起义为主题，通过参观东征馆、同文学堂、桂园、起义纪念馆和小公园，重现革命先辈们在潮汕地区开展革命活动的历史场景，感受革命星火燎原之势。",
+        locations: [
+          {
+            id: "loc_02_01",
+            name: "东征军革命史迹陈列馆",
+            type: "起点",
+            nextLocation: "loc_02_02",
+            transportMode: "骑行",
+            transportTime: "6分钟"
+          },
+          {
+            id: "loc_02_02",
+            name: "广东东江各属行政委员公署旧址（同文学堂）",
+            type: "中间点",
+            nextLocation: "loc_02_03",
+            transportMode: "骑行",
+            transportTime: "5分钟"
+          },
+          {
+            id: "loc_02_03",
+            name: "桂园旧址",
+            type: "中间点",
+            nextLocation: "loc_02_04",
+            transportMode: "骑行",
+            transportTime: "4分钟"
+          },
+          {
+            id: "loc_02_04",
+            name: "汕头市八一南昌起义纪念馆",
+            type: "中间点",
+            nextLocation: "loc_02_05",
+            transportMode: "步行",
+            transportTime: "5分钟"
+          },
+          {
+            id: "loc_02_05",
+            name: "小公园",
+            type: "终点",
+            transportMode: "",
+            transportTime: ""
+          }
+        ],
+        characters: [
+          {
+            id: "char_02_01",
+            name: "东征军政治部干事",
+            avatar: "👤",
+            skill: "了解东征军政治工作"
+          },
+          {
+            id: "char_02_02",
+            name: "起义军通讯兵",
+            avatar: "👤",
+            skill: "擅长传递和解读军事命令"
+          },
+          {
+            id: "char_02_03",
+            name: "东江行政公署文员",
+            avatar: "👤",
+            skill: "熟悉政府运作流程"
+          },
+          {
+            id: "char_02_04",
+            name: "革命进步商人",
+            avatar: "👤",
+            skill: "擅长筹集资金和物资"
+          },
+          {
+            id: "char_02_05",
+            name: "青年地下党员",
+            avatar: "👤",
+            skill: "擅长隐蔽行动"
+          },
+          {
+            id: "char_02_06",
+            name: "桂园旧址守护人",
+            avatar: "👤",
+            skill: "了解桂园历史细节"
+          },
+          {
+            id: "char_02_07",
+            name: "工农运动骨干",
+            avatar: "👤",
+            skill: "擅长组织群众活动"
+          },
+          {
+            id: "char_02_08",
+            name: "红色战地记者",
+            avatar: "👤",
+            skill: "擅长记录和传播革命事迹"
+          }
+        ],
+        completedCount: 0
+      },
+      {
+        id: "route_03",
+        title: "隐秘传星火，古道续荣光",
+        color: "#2E5A4C",
+        coverImage: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/1c98bd9243814af887ec9ca239371b99~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260504000332B3A91B0BC69D2B3BFEA7&rrcfp=f06b921b&x-expires=1780416294&x-signature=fcwnzQSBqHcVzItoeGxpGFylN9g%3D",
+        totalDistance: "约2.5公里（步行+骑行）",
+        estimatedTime: "3-4小时",
+        locationCount: 4,
+        characterCount: 7,
+        difficulty: 4,
+        description: "本路线以隐秘的红色交通线为主题，通过参观小公园、交通线旧址、西堤公园和火车站，重现革命战争年代地下工作者冒着生命危险传递情报、护送革命同志的英勇事迹。",
+        locations: [
+          {
+            id: "loc_03_01",
+            name: "小公园·镇邦街7号中法药房旧址",
+            type: "起点",
+            nextLocation: "loc_03_02",
+            transportMode: "步行",
+            transportTime: "3分钟"
+          },
+          {
+            id: "loc_03_02",
+            name: "中央红色交通线旧址",
+            type: "中间点",
+            nextLocation: "loc_03_03",
+            transportMode: "骑行",
+            transportTime: "4分钟"
+          },
+          {
+            id: "loc_03_03",
+            name: "西堤公园",
+            type: "中间点",
+            nextLocation: "loc_03_04",
+            transportMode: "骑行/步行",
+            transportTime: "15分钟/20分钟"
+          },
+          {
+            id: "loc_03_04",
+            name: "潮汕铁路汕头老火车站旧址",
+            type: "终点",
+            transportMode: "",
+            transportTime: ""
+          }
+        ],
+        characters: [
+          {
+            id: "char_03_01",
+            name: "交通站站长",
+            avatar: "👤",
+            skill: "统筹协调各方资源"
+          },
+          {
+            id: "char_03_02",
+            name: "地下情报员",
+            avatar: "👤",
+            skill: "擅长收集和传递情报"
+          },
+          {
+            id: "char_03_03",
+            name: "交通线护送员",
+            avatar: "👤",
+            skill: "擅长安全护送人员"
+          },
+          {
+            id: "char_03_04",
+            name: "药房掩护人员",
+            avatar: "👤",
+            skill: "提供医疗支持和掩护"
+          },
+          {
+            id: "char_03_05",
+            name: "铁路工人革命者",
+            avatar: "👤",
+            skill: "熟悉铁路运输系统"
+          },
+          {
+            id: "char_03_06",
+            name: "码头进步工人",
+            avatar: "👤",
+            skill: "擅长水上交通和搬运"
+          },
+          {
+            id: "char_03_07",
+            name: "红色档案管理员",
+            avatar: "👤",
+            skill: "擅长整理和保护重要文件"
+          }
+        ],
+        completedCount: 0
+      }
+    ];
+
+    // DOM元素
+    const splashScreen = document.getElementById('splash-screen');
+    const loadingBar = document.getElementById('loading-bar');
+    const app = document.getElementById('app');
+    const pages = document.querySelectorAll('.page');
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const routeCards = document.querySelectorAll('.route-card');
+    const backBtn = document.querySelector('.back-btn');
+    const routeDetailContent = document.querySelector('.route-detail-content');
+    const characterSelectContent = document.querySelector('.character-select-content');
+    const charactersContainer = document.getElementById('characters-container');
+    const confirmCharacterBtn = document.getElementById('confirm-character-btn');
+    const selectedRouteTitle = document.getElementById('selected-route-title');
+    
+    // 轮播图元素
+    const carousel = document.getElementById('carousel');
+    const carouselInner = document.querySelector('.carousel-inner');
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    const paginationBullets = document.querySelectorAll('.swiper-pagination-bullet');
+    let currentSlide = 0;
+    let slideInterval;
+
+    // 启动页加载动画
+    function simulateLoading() {
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 5;
+        loadingBar.style.width = `${progress}%`;
+        
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            splashScreen.classList.add('opacity-0', 'pointer-events-none');
+            splashScreen.style.transition = 'opacity 0.5s ease-in-out';
+            showLoginPage();
+          }, 500);
+        }
+      }, 100);
+    }
+
+    // 显示登录页面
+    function showLoginPage() {
+      document.getElementById('login-page').classList.remove('hidden');
+      // 默认显示登录表单
+      showLoginForm();
+    }
+    
+    // 显示登录表单
+    function showLoginForm() {
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      if (loginForm && registerForm) {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+      }
+      // 清空输入框
+      const usernameInput = document.getElementById('login-username');
+      const passwordInput = document.getElementById('login-password');
+      if (usernameInput) usernameInput.value = '';
+      if (passwordInput) passwordInput.value = '';
+    }
+    
+    // 显示注册表单
+    function showRegisterForm() {
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      if (loginForm && registerForm) {
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+      // 清空输入框
+      const usernameInput = document.getElementById('register-username');
+      const passwordInput = document.getElementById('register-password');
+      const confirmInput = document.getElementById('register-confirm-password');
+      if (usernameInput) usernameInput.value = '';
+      if (passwordInput) passwordInput.value = '';
+      if (confirmInput) confirmInput.value = '';
+    }
+
+    // 检查用户是否已注册
+    function isUserRegistered(username) {
+      return localStorage.getItem('redtour_user_' + username) !== null;
+    }
+    
+    // 获取用户密码
+    function getUserPassword(username) {
+      return localStorage.getItem('redtour_pwd_' + username);
+    }
+    
+    // 保存用户密码
+    function saveUserPassword(username, password) {
+      localStorage.setItem('redtour_pwd_' + username, password);
+    }
+
+    // 登录处理
+    function handleLogin() {
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      
+      if (!username) {
+        alert('请输入用户名');
+        return;
+      }
+      
+      if (!password) {
+        alert('请输入密码');
+        return;
+      }
+      
+      // 检查用户是否已注册
+      if (!isUserRegistered(username)) {
+        alert('该用户未注册，请先注册');
+        showRegisterForm();
+        return;
+      }
+      
+      // 验证密码
+      const savedPassword = getUserPassword(username);
+      if (savedPassword !== password) {
+        alert('密码错误');
+        return;
+      }
+      
+      // 从localStorage加载用户数据
+      const savedUserData = localStorage.getItem('redtour_user_' + username);
+      if (savedUserData) {
+        userData = JSON.parse(savedUserData);
+      }
+      
+      // 隐藏登录页面，显示主应用
+      document.getElementById('login-page').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      
+      // 初始化轮播图
+      initCarousel();
+    }
+    
+    // 注册处理
+    function handleRegister() {
+      const username = document.getElementById('register-username').value.trim();
+      const password = document.getElementById('register-password').value.trim();
+      const confirmPassword = document.getElementById('register-confirm-password').value.trim();
+      
+      if (!username) {
+        alert('请输入用户名');
+        return;
+      }
+      
+      if (!password) {
+        alert('请输入密码');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        alert('两次输入的密码不一致');
+        return;
+      }
+      
+      // 检查用户名是否已被注册
+      if (isUserRegistered(username)) {
+        alert('该用户名已被注册，请使用其他用户名');
+        return;
+      }
+      
+      // 创建新用户数据
+      userData = getDefaultUserData();
+      userData.name = username;
+      
+      // 保存用户数据和密码
+      saveUserData();
+      saveUserPassword(username, password);
+      
+      alert('注册成功！请登录');
+      showLoginForm();
+    }
+
+    // 保存用户数据到localStorage
+    function saveUserData() {
+      if (userData.name) {
+        localStorage.setItem('redtour_user_' + userData.name, JSON.stringify(userData));
+      }
+    }
+
+    // 退出登录
+    function handleLogout() {
+      if (confirm('确定要退出登录吗？')) {
+        // 保存当前用户数据
+        saveUserData();
+        
+        // 重置用户数据
+        userData = getDefaultUserData();
+        
+        // 清空输入框
+        document.getElementById('login-username').value = '';
+        document.getElementById('login-password').value = '';
+        
+        // 隐藏主应用，显示登录页面
+        document.getElementById('app').classList.add('hidden');
+        document.getElementById('login-page').classList.remove('hidden');
+        
+        // 重置页面显示
+        showPage('home-page');
+      }
+    }
+
+    // 初始化轮播图
+    function initCarousel() {
+      slideInterval = setInterval(nextSlide, 5000);
+      
+      paginationBullets.forEach((bullet, index) => {
+        bullet.addEventListener('click', () => {
+          goToSlide(index);
+        });
+      });
+    }
+
+    // 轮播图下一张
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % carouselItems.length;
+      updateCarousel();
+    }
+
+    // 轮播图跳转到指定页
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    // 更新轮播图状态
+    function updateCarousel() {
+      carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+      
+      paginationBullets.forEach((bullet, index) => {
+        if (index === currentSlide) {
+          bullet.classList.add('swiper-pagination-bullet-active');
+        } else {
+          bullet.classList.remove('swiper-pagination-bullet-active');
+        }
+      });
+    }
+
+    // 页面切换
+    function showPage(pageId) {
+      pages.forEach(page => {
+        page.classList.add('hidden');
+      });
+      
+      document.getElementById(pageId).classList.remove('hidden');
+      
+      navBtns.forEach(btn => {
+        if (btn.dataset.target === pageId) {
+          btn.classList.add('active');
+          btn.classList.add('text-primary');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.remove('text-primary');
+        }
+      });
+    }
+
+    // 加载路线详情
+    function loadRouteDetail(routeId) {
+      const route = routeData.find(r => r.id === routeId);
+      if (!route) return;
+      
+      // 设置页面主题色
+      document.querySelector('#route-detail-page header').style.backgroundColor = route.color;
+      
+      // 构建路线详情HTML
+      let html = `
+        <div class="mb-4">
+          <img src="${route.coverImage}" alt="${route.title}" class="w-full h-40 object-cover rounded-lg">
+        </div>
+        
+        <h2 class="text-2xl font-bold">${route.title}</h2>
+        <div class="flex items-center mt-2">
+          <div class="flex">
+            ${Array(5).fill(0).map((_, i) => 
+              `<i class="fa fa-star ${i < route.difficulty ? 'text-yellow-500' : 'text-gray-300'}"></i>`
+            ).join('')}
+          </div>
+          <span class="text-sm text-gray-600 ml-2">难度${route.difficulty === 5 ? '较高' : route.difficulty === 4 ? '适中' : '较低'}</span>
+        </div>
+        
+        <div class="flex flex-wrap mt-4">
+          <div class="flex items-center mr-4 mb-2">
+            <i class="fa fa-map-marker text-primary mr-1"></i>
+            <span>共${route.locationCount}个点位</span>
+          </div>
+          <div class="flex items-center mr-4 mb-2">
+            <i class="fa fa-clock-o text-primary mr-1"></i>
+            <span>${route.estimatedTime}</span>
+          </div>
+          <div class="flex items-center mb-2">
+            <i class="fa fa-road text-primary mr-1"></i>
+            <span>${route.totalDistance}</span>
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <h3 class="font-bold text-lg mb-2">路线地图</h3>
+          <div class="bg-red-50 rounded-lg p-4">
+            ${route.locations.map((loc, index) => `
+              <div class="flex items-center mb-4 ${index === route.locations.length - 1 ? 'mb-0' : ''}">
+                <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs z-10">
+                  ${index + 1}
+                </div>
+                ${index < route.locations.length - 1 ? `
+                  <div class="w-px h-8 bg-primary mx-auto -mt-2"></div>
+                ` : ''}
+                <div class="ml-3 flex-1">
+                  <p class="font-medium">${loc.name}</p>
+                  ${index < route.locations.length - 1 ? `
+                    <p class="text-xs text-gray-500">${loc.transportMode} ${loc.transportTime}</p>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <h3 class="font-bold text-lg mb-2">路线背景</h3>
+          <p class="text-gray-700 text-sm leading-relaxed">${route.description}</p>
+        </div>
+        
+        <div class="mt-6">
+          <h3 class="font-bold text-lg mb-2">可选角色（${route.characterCount}人）</h3>
+          <div class="grid grid-cols-2 gap-3">
+            ${route.characters.map(char => `
+              <div class="bg-gray-50 rounded-lg p-3 flex items-center">
+                <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-xl">
+                  ${char.avatar}
+                </div>
+                <div class="ml-2">
+                  <p class="font-medium text-sm">${char.name}</p>
+                  <p class="text-xs text-gray-500">${char.skill}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        
+        <div class="mt-8 flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">已有 <span class="font-bold text-primary">${route.completedCount}</span> 人完成</p>
+          </div>
+          <button class="start研学-btn bg-primary text-white px-6 py-2 rounded-full font-medium" data-route-id="${route.id}">
+            开始研学
+          </button>
+        </div>
+      `;
+      
+      routeDetailContent.innerHTML = html;
+      showPage('route-detail-page');
+      
+      // 添加开始研学按钮点击事件
+      document.querySelector('.start研学-btn').addEventListener('click', function() {
+        const routeId = this.dataset.routeId;
+        loadCharacterSelect(routeId);
+      });
+    }
+
+    // 加载角色选择页面
+    function loadCharacterSelect(routeId) {
+      const route = routeData.find(r => r.id === routeId);
+      if (!route) return;
+      
+      // 保存当前选择的路线
+      userData.currentRoute = routeId;
+      
+      // 设置页面主题色和标题
+      document.querySelector('#character-select-page header').style.backgroundColor = route.color;
+      selectedRouteTitle.textContent = route.title;
+      
+      // 清空角色容器
+      charactersContainer.innerHTML = '';
+      
+      // 添加角色卡片
+      route.characters.forEach(char => {
+        const characterCard = document.createElement('div');
+        characterCard.className = 'character-card bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer';
+        characterCard.dataset.characterId = char.id;
+        
+        characterCard.innerHTML = `
+          <div class="p-4">
+            <div class="flex items-center">
+              <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-2xl">
+                ${char.avatar}
+              </div>
+              <div class="ml-3">
+                <h3 class="font-bold">${char.name}</h3>
+                <p class="text-xs text-gray-500">${char.skill}</p>
+              </div>
+            </div>
+            
+            <div class="mt-3 text-sm">
+              <p class="font-medium text-primary">角色任务预览：</p>
+              <p class="text-gray-600 text-xs mt-1">
+                ${taskData[routeId][route.locations[0].id].personal[char.id]}
+              </p>
+            </div>
+          </div>
+        `;
+        
+        // 添加点击事件
+        characterCard.addEventListener('click', () => {
+          // 移除其他卡片的选中状态
+          document.querySelectorAll('.character-card').forEach(card => {
+            card.classList.remove('ring-2', 'ring-primary');
+          });
+          
+          // 添加当前卡片的选中状态
+          characterCard.classList.add('ring-2', 'ring-primary');
+          
+          // 保存选中的角色
+          userData.selectedCharacter = char.id;
+          
+          // 启用确认按钮
+          confirmCharacterBtn.disabled = false;
+        });
+        
+        charactersContainer.appendChild(characterCard);
+      });
+      
+      // 重置确认按钮状态
+      confirmCharacterBtn.disabled = true;
+      
+      // 显示角色选择页面
+      showPage('character-select-page');
+    }
+
+    // 加载任务中心页面
+    function loadTaskCenter() {
+      if (!userData.currentRoute || !userData.selectedCharacter) {
+        // 如果用户没有选择路线和角色，显示提示信息
+        alert('请先选择路线和角色');
+        showPage('home-page');
+        return;
+      }
+      
+      const route = routeData.find(r => r.id === userData.currentRoute);
+      const character = route.characters.find(c => c.id === userData.selectedCharacter);
+      const currentLocation = route.locations[userData.currentLocationIndex];
+      
+      // 更新任务中心页面信息
+      document.getElementById('current-route-name').textContent = route.title;
+      document.getElementById('current-location-index').textContent = userData.currentLocationIndex + 1;
+      document.getElementById('total-locations').textContent = route.locations.length;
+      document.getElementById('current-character-name').textContent = character.name;
+      document.getElementById('user-points').textContent = userData.points;
+      document.getElementById('current-location-name').textContent = currentLocation.name;
+      
+      // 更新任务内容
+      const locationTasks = taskData[userData.currentRoute][currentLocation.id];
+      document.getElementById('collective-task').textContent = locationTasks.collective;
+      document.getElementById('personal-task').textContent = locationTasks.personal[userData.selectedCharacter];
+      
+      // 更新进度条
+      const progressPercentage = Math.round((userData.currentLocationIndex / route.locations.length) * 100);
+      document.getElementById('progress-percentage').textContent = `${progressPercentage}%`;
+      document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+      
+      // 显示任务中心页面
+      showPage('task-center-page');
+      
+      // 如果当前点位有背景介绍，弹出背景介绍弹窗
+      if (currentLocation.background) {
+        setTimeout(() => {
+          showBackgroundModal(currentLocation.name, currentLocation.background);
+        }, 500);
+      }
+    }
+
+    // 更新我的页面
+    function updateProfilePage() {
+      document.getElementById('profile-user-name').textContent = userData.name;
+      document.getElementById('completed-routes-count').textContent = userData.completedRoutes.length;
+      document.getElementById('profile-points').textContent = userData.points;
+      
+      // 更新勋章墙
+      const medalCards = document.querySelectorAll('.medal-card');
+      medalCards.forEach((card, index) => {
+        const routeId = `route_0${index + 1}`;
+        if (userData.medals.some(medal => medal.routeId === routeId)) {
+          // 已获得勋章
+          const medal = userData.medals.find(m => m.routeId === routeId);
+          const icon = card.querySelector('i');
+          const iconContainer = card.querySelector('.w-12.h-12');
+          
+          icon.classList.remove('fa-lock', 'text-gray-400');
+          icon.classList.add('fa-medal', 'text-yellow-500');
+          iconContainer.classList.remove('bg-gray-200');
+          iconContainer.classList.add('bg-yellow-100');
+        }
+      });
+    }
+
+    // 事件监听
+    document.addEventListener('DOMContentLoaded', () => {
+      simulateLoading();
+      
+      // 延迟绑定事件，确保DOM完全加载
+      setTimeout(() => {
+        // 登录按钮点击事件
+        const loginBtn = document.getElementById('login-btn');
+        if (loginBtn) {
+          loginBtn.addEventListener('click', handleLogin);
+        }
+        
+        // 回车键登录
+        const loginPassword = document.getElementById('login-password');
+        if (loginPassword) {
+          loginPassword.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+              handleLogin();
+            }
+          });
+        }
+        
+        // 注册按钮点击事件
+        const registerBtn = document.getElementById('register-btn');
+        if (registerBtn) {
+          registerBtn.addEventListener('click', handleRegister);
+        }
+        
+        // 回车键注册
+        const registerConfirmPassword = document.getElementById('register-confirm-password');
+        if (registerConfirmPassword) {
+          registerConfirmPassword.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+              handleRegister();
+            }
+          });
+        }
+        
+        // 切换到注册表单
+        const toRegisterBtn = document.getElementById('to-register-btn');
+        if (toRegisterBtn) {
+          toRegisterBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterForm();
+          });
+        }
+        
+        // 切换到登录表单
+        const toLoginBtn = document.getElementById('to-login-btn');
+        if (toLoginBtn) {
+          toLoginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+          });
+        }
+        
+        // 退出登录按钮点击事件
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', handleLogout);
+        }
+      }, 1000);
+      
+      // 导航按钮点击事件
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.target === 'task-center-page') {
+            loadTaskCenter();
+          } else if (btn.dataset.target === 'profile-page') {
+            updateProfilePage();
+            showPage(btn.dataset.target);
+          } else {
+            showPage(btn.dataset.target);
+          }
+        });
+      });
+      
+      // 路线卡片点击事件
+      routeCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const routeId = card.dataset.route;
+          loadRouteDetail(routeId);
+        });
+      });
+      
+      // 返回按钮点击事件
+      document.querySelectorAll('.back-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          // 根据当前页面决定返回哪里
+          if (document.getElementById('character-select-page').classList.contains('active')) {
+            showPage('route-detail-page');
+          } else if (document.getElementById('completion-page').classList.contains('active')) {
+            showPage('home-page');
+          } else {
+            showPage('home-page');
+          }
+        });
+      });
+      
+      // 确认角色选择按钮点击事件
+      confirmCharacterBtn.addEventListener('click', () => {
+        if (userData.selectedCharacter) {
+          loadTaskCenter();
+        }
+      });
+      
+      // 互动功能按钮点击事件
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.interactive-btn')) {
+          const btn = e.target.closest('.interactive-btn');
+          const type = btn.dataset.type;
+          
+          // 根据不同类型的互动按钮显示不同的弹窗
+          if (type === 'quiz') {
+            showQuizModal();
+          }
+        }
+      });
+      
+      // 完成页面按钮点击事件
+      document.addEventListener('click', function(e) {
+        if (e.target.id === 'share-certificate-btn') {
+          alert('分享功能已触发，生成分享海报');
+        } else if (e.target.id === 'save-certificate-btn') {
+          alert('证书已保存到相册');
+        } else if (e.target.id === 'continue-study-btn') {
+          showPage('home-page');
+        } else if (e.target.id === 'back-home-btn') {
+          showPage('home-page');
+        }
+      });
+      
+      // 下一站按钮点击事件
+      document.addEventListener('click', function(e) {
+        if (e.target.id === 'next-location-btn') {
+          const route = routeData.find(r => r.id === userData.currentRoute);
+          if (userData.currentLocationIndex < route.locations.length - 1) {
+            userData.currentLocationIndex++;
+            loadTaskCenter();
+          } else {
+            // 完成所有点位，显示完成页面
+            userData.points += 100;
+            saveUserData();
+            completeRoute();
+          }
+        }
+      });
+    });
+    
+    // 完成路线
+    function completeRoute() {
+      if (!userData.currentRoute || !userData.selectedCharacter) return;
+      
+      const route = routeData.find(r => r.id === userData.currentRoute);
+      const character = route.characters.find(c => c.id === userData.selectedCharacter);
+      
+      // 生成勋章名称
+      let medalName = "";
+      if (userData.currentRoute === "route_01") {
+        medalName = "忠烈传承者";
+      } else if (userData.currentRoute === "route_02") {
+        medalName = "东征星火";
+      } else if (userData.currentRoute === "route_03") {
+        medalName = "隐秘交通员";
+      }
+      
+      // 更新用户数据
+      if (!userData.completedRoutes.includes(userData.currentRoute)) {
+        userData.completedRoutes.push(userData.currentRoute);
+        userData.medals.push({
+          id: `medal_${userData.currentRoute}`,
+          name: medalName,
+          routeId: userData.currentRoute
+        });
+      }
+      
+      // 更新完成页面信息
+      document.getElementById('certificate-route-title').textContent = route.title;
+      document.getElementById('certificate-character-name').textContent = character.name;
+      document.getElementById('certificate-date').textContent = new Date().toLocaleDateString();
+      document.getElementById('earned-medal-name').textContent = medalName;
+      document.getElementById('earned-points').textContent = "+100 积分";
+      
+      // 显示完成页面
+      showPage('completion-page');
+      
+      // 更新我的页面
+      updateProfilePage();
+      
+      // 保存用户数据
+      saveUserData();
+      
+      // 重置当前路线和角色
+      userData.currentRoute = null;
+      userData.selectedCharacter = null;
+      userData.currentLocationIndex = 0;
+    }
+
+    // 显示背景介绍弹窗
+    function showBackgroundModal(locationName, background) {
+      const backgroundModal = document.createElement('div');
+      backgroundModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+      
+      backgroundModal.innerHTML = `
+        <div class="bg-white rounded-lg w-5/6 max-w-md p-4">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+              <i class="fa fa-info"></i>
+            </div>
+            <h3 class="text-lg font-bold ml-2">${locationName}</h3>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">${background}</p>
+          <button class="close-background-btn bg-primary text-white w-full py-2 rounded">
+            开始研学
+          </button>
+        </div>
+      `;
+      
+      document.body.appendChild(backgroundModal);
+      
+      // 关闭按钮点击事件
+      backgroundModal.querySelector('.close-background-btn').addEventListener('click', () => {
+        document.body.removeChild(backgroundModal);
+      });
+    }
+
+    // 显示问答弹窗
+    function showQuizModal() {
+      const route = routeData.find(r => r.id === userData.currentRoute);
+      const currentLocation = route.locations[userData.currentLocationIndex];
+      const locationTasks = taskData[userData.currentRoute][currentLocation.id];
+      const quiz = locationTasks.quiz || {
+        question: "红色问答题目",
+        options: ["选项A", "选项B", "选项C", "选项D"],
+        answer: "A"
+      };
+      
+      const quizModal = document.createElement('div');
+      quizModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+      
+      quizModal.innerHTML = `
+        <div class="bg-white rounded-lg w-5/6 max-w-md p-4">
+          <h3 class="text-lg font-bold mb-4">红色问答</h3>
+          <p class="mb-4">问题：${quiz.question}</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center">
+              <input type="radio" id="option-a" name="quiz" value="A" class="mr-2">
+              <label for="option-a">A. ${quiz.options[0]}</label>
+            </div>
+            <div class="flex items-center">
+              <input type="radio" id="option-b" name="quiz" value="B" class="mr-2">
+              <label for="option-b">B. ${quiz.options[1]}</label>
+            </div>
+            <div class="flex items-center">
+              <input type="radio" id="option-c" name="quiz" value="C" class="mr-2">
+              <label for="option-c">C. ${quiz.options[2]}</label>
+            </div>
+            <div class="flex items-center">
+              <input type="radio" id="option-d" name="quiz" value="D" class="mr-2">
+              <label for="option-d">D. ${quiz.options[3]}</label>
+            </div>
+          </div>
+          
+          <div class="flex justify-between">
+            <button class="cancel-quiz-btn bg-gray-200 text-gray-700 px-4 py-2 rounded">取消</button>
+            <button class="submit-quiz-btn bg-primary text-white px-4 py-2 rounded" data-answer="${quiz.answer}">提交答案</button>
+          </div>
+          
+          <p class="text-xs text-gray-500 mt-3">提示：答案可在纪念馆内展板上找到</p>
+        </div>
+      `;
+      
+      document.body.appendChild(quizModal);
+      
+      // 取消按钮点击事件
+      quizModal.querySelector('.cancel-quiz-btn').addEventListener('click', () => {
+        document.body.removeChild(quizModal);
+      });
+      
+      // 提交答案按钮点击事件
+      quizModal.querySelector('.submit-quiz-btn').addEventListener('click', () => {
+        const selectedOption = quizModal.querySelector('input[name="quiz"]:checked');
+        const submitBtn = quizModal.querySelector('.submit-quiz-btn');
+        const correctAnswer = submitBtn.dataset.answer;
+        
+        if (!selectedOption) {
+          alert('请选择一个答案');
+          return;
+        }
+        
+        if (selectedOption.value === correctAnswer) {
+          alert('回答正确！获得50积分和红色研学印章！');
+          userData.points += 50;
+          document.getElementById('user-points').textContent = userData.points;
+          saveUserData();
+        } else {
+          alert('回答错误，请再试一次');
+        }
+        
+        document.body.removeChild(quizModal);
+      });
+    }
+  </script>
+
+</body></html>

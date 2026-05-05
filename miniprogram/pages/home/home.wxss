@@ -1,0 +1,159 @@
+.home-container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+}
+
+.header {
+  background-color: #C41E3A;
+  padding: 20rpx 30rpx;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: 36rpx;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.points-display {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.points-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.points-value {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.logout-btn {
+  padding: 8rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20rpx;
+}
+
+.logout-btn text {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.content {
+  padding: 20rpx;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.route-card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.route-color-bar {
+  height: 8rpx;
+}
+
+.route-info {
+  padding: 20rpx;
+}
+
+.route-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+}
+
+.route-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.route-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.meta-item {
+  font-size: 22rpx;
+  color: #666666;
+}
+
+.meta-divider {
+  margin: 0 8rpx;
+  color: #E0E0E0;
+}
+
+.hot-list {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.hot-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.hot-item:last-child {
+  border-bottom: none;
+}
+
+.hot-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+}
+
+.hot-count {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.hot-icon {
+  font-size: 32rpx;
+}

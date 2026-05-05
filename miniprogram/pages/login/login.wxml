@@ -1,0 +1,29 @@
+<view class="login-container">
+  <view class="header">
+    <text class="title">游点红</text>
+    <text class="subtitle">传承红色基因，追寻革命足迹</text>
+  </view>
+
+  <view class="form-card">
+    <text class="form-title">登录</text>
+    
+    <view class="form-item">
+      <text class="form-label">用户名</text>
+      <input class="form-input" placeholder="请输入用户名" value="{{username}}" bindinput="onUsernameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input class="form-input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+    </view>
+
+    <button class="btn-primary" bindtap="handleLogin" loading="{{loading}}">
+      {{ loading ? '登录中...' : '登录' }}
+    </button>
+
+    <view class="link-row">
+      <text class="link-text">还没有账号？</text>
+      <text class="link-btn" bindtap="goRegister">去注册</text>
+    </view>
+  </view>
+</view>
