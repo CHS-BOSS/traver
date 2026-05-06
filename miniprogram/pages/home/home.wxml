@@ -16,7 +16,7 @@
 
   <view class="content">
     <view class="section">
-      <text class="section-title">三条红色研学路线</text>
+      <text class="section-title">四条红色研学路线</text>
       <view class="routes-grid">
         <view 
           wx:for="{{routes}}" 

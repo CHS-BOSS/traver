@@ -37,6 +37,20 @@ const mockRoutes = {
       { id: "char_03_06", name: "码头进步工人", avatar: "👤", skill: "擅长水上交通和搬运" },
       { id: "char_03_07", name: "红色档案管理员", avatar: "👤", skill: "擅长整理和保护重要文件" }
     ]
+  },
+  route_04: {
+    id: "route_04",
+    title: "红色星火向海生——潮汕七日红与澄海革命策应",
+    characters: [
+      { id: "char_04_01", name: "起义军登陆指挥员", avatar: "👤", skill: "指挥部队登陆作战" },
+      { id: "char_04_02", name: "澄海县委代表", avatar: "👤", skill: "协调地方武装力量" },
+      { id: "char_04_03", name: "海上交通员", avatar: "👤", skill: "熟悉海上航线" },
+      { id: "char_04_04", name: "农民自卫军战士", avatar: "👤", skill: "了解地方民情" },
+      { id: "char_04_05", name: "党员代表", avatar: "👤", skill: "参与党代会讨论" },
+      { id: "char_04_06", name: "红色政权文书", avatar: "👤", skill: "起草革命文件" },
+      { id: "char_04_07", name: "战地医护员", avatar: "👤", skill: "提供医疗支援" },
+      { id: "char_04_08", name: "历史见证者", avatar: "👤", skill: "讲述革命故事" }
+    ]
   }
 }
 

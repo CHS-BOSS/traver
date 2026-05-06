@@ -57,6 +57,25 @@ const routesData = {
       { id: "char_03_06", name: "码头进步工人", skill: "水上交通搬运" },
       { id: "char_03_07", name: "红色档案管理员", skill: "整理保护文件" }
     ]
+  },
+  route_04: {
+    id: "route_04",
+    title: "红色星火向海生——潮汕七日红与澄海革命策应",
+    locations: [
+      { id: "loc_04_01", name: "后沟红色码头", type: "起点" },
+      { id: "loc_04_02", name: "丽泽斋", type: "中间点" },
+      { id: "loc_04_03", name: "许氏宗祠（荆祖祠）", type: "终点" }
+    ],
+    characters: [
+      { id: "char_04_01", name: "起义军登陆指挥员", skill: "指挥部队登陆作战" },
+      { id: "char_04_02", name: "澄海县委代表", skill: "协调地方武装力量" },
+      { id: "char_04_03", name: "海上交通员", skill: "熟悉海上航线" },
+      { id: "char_04_04", name: "农民自卫军战士", skill: "了解地方民情" },
+      { id: "char_04_05", name: "党员代表", skill: "参与党代会讨论" },
+      { id: "char_04_06", name: "红色政权文书", skill: "起草革命文件" },
+      { id: "char_04_07", name: "战地医护员", skill: "提供医疗支援" },
+      { id: "char_04_08", name: "历史见证者", skill: "讲述革命故事" }
+    ]
   }
 }
 

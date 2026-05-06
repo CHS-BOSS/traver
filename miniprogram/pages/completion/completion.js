@@ -26,6 +26,7 @@ Page({
     if (routeId === 'route_01') return '忠烈传承者'
     if (routeId === 'route_02') return '东征星火'
     if (routeId === 'route_03') return '隐秘交通员'
+    if (routeId === 'route_04') return '红色星火向海生'
     return ''
   },
 

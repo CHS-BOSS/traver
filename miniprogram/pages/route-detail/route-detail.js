@@ -82,6 +82,34 @@ const mockRoutes = {
       { id: "char_03_07", name: "红色档案管理员", avatar: "👤", skill: "擅长整理和保护重要文件" }
     ],
     completedCount: 0
+  },
+  route_04: {
+    id: "route_04",
+    title: "红色星火向海生——潮汕七日红与澄海革命策应",
+    color: "#1E90FF",
+    coverImage: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/1c98bd9243814af887ec9ca239371b99~tplv-a9rns2rl98-image.image",
+    totalDistance: "约3公里（步行+骑行）",
+    estimatedTime: "3-4小时",
+    locationCount: 3,
+    characterCount: 8,
+    difficulty: 4,
+    description: "本路线以\"潮汕七日红\"为主题，体验南昌起义军援澄部队登陆、策应战备会议，以及中共澄海县第一次党员代表大会召开三大历史场景，感受\"三日红\"的壮烈历史，了解南昌起义军策应作战与澄海第一个红色政权的建立历程。",
+    locations: [
+      { id: "loc_04_01", name: "后沟红色码头", type: "起点", nextLocation: "loc_04_02", transportMode: "步行", transportTime: "15分钟" },
+      { id: "loc_04_02", name: "丽泽斋", type: "中间点", nextLocation: "loc_04_03", transportMode: "步行", transportTime: "10分钟" },
+      { id: "loc_04_03", name: "许氏宗祠（荆祖祠）", type: "终点", transportMode: "", transportTime: "" }
+    ],
+    characters: [
+      { id: "char_04_01", name: "起义军登陆指挥员", avatar: "👤", skill: "指挥部队登陆作战" },
+      { id: "char_04_02", name: "澄海县委代表", avatar: "👤", skill: "协调地方武装力量" },
+      { id: "char_04_03", name: "海上交通员", avatar: "👤", skill: "熟悉海上航线" },
+      { id: "char_04_04", name: "农民自卫军战士", avatar: "👤", skill: "了解地方民情" },
+      { id: "char_04_05", name: "党员代表", avatar: "👤", skill: "参与党代会讨论" },
+      { id: "char_04_06", name: "红色政权文书", avatar: "👤", skill: "起草革命文件" },
+      { id: "char_04_07", name: "战地医护员", avatar: "👤", skill: "提供医疗支援" },
+      { id: "char_04_08", name: "历史见证者", avatar: "👤", skill: "讲述革命故事" }
+    ],
+    completedCount: 0
   }
 }
 

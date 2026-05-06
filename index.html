@@ -65,6 +65,37 @@
       .swiper-pagination-bullet-active {
         opacity: 1;
       }
+      .animate-bounce-in {
+        animation: bounceIn 0.5s ease-out;
+      }
+    }
+    
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      70% {
+        transform: scale(0.9);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes slideUp {
+      0% {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
   </style>
 </head>
@@ -193,7 +224,7 @@
 
       <!-- 路线选择 -->
       <section class="p-4">
-        <h2 class="text-xl font-bold mb-4">三条红色研学路线</h2>
+        <h2 class="text-xl font-bold mb-4">四条红色研学路线</h2>
         <div class="grid grid-cols-2 gap-4">
           <!-- 路线一 -->
           <div class="route-card bg-white rounded-lg overflow-hidden card-shadow" data-route="route_01">
@@ -222,13 +253,26 @@
           </div>
           
           <!-- 路线三 -->
-          <div class="route-card bg-white rounded-lg overflow-hidden card-shadow col-span-2" data-route="route_03">
+          <div class="route-card bg-white rounded-lg overflow-hidden card-shadow" data-route="route_03">
             <div class="h-2 bg-tertiary"></div>
             <div class="p-4">
               <h3 class="font-bold text-lg">路线三</h3>
               <p class="text-sm text-gray-600 mt-1">隐秘传星火，古道续荣光</p>
               <div class="flex justify-between mt-3">
                 <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">4点位</span>
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">3-4小时</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 路线四 -->
+          <div class="route-card bg-white rounded-lg overflow-hidden card-shadow" data-route="route_04">
+            <div class="h-2 bg-blue-500"></div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg">路线四</h3>
+              <p class="text-sm text-gray-600 mt-1">红色星火向海生</p>
+              <div class="flex justify-between mt-3">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">3点位</span>
                 <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">3-4小时</span>
               </div>
             </div>
@@ -263,6 +307,16 @@
           <div class="flex justify-between items-center">
             <div>
               <span class="font-bold">路线三</span>
+              <p class="text-sm text-gray-600">本周完成0人</p>
+            </div>
+            <div class="text-secondary">
+              <i class="fa fa-fire text-xl"></i>
+            </div>
+          </div>
+          <div class="h-px bg-gray-200 my-3"></div>
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="font-bold">路线四</span>
               <p class="text-sm text-gray-600">本周完成0人</p>
             </div>
             <div class="text-secondary">
@@ -551,6 +605,13 @@
               <p class="text-xs mt-2">隐秘交通员</p>
               <p class="text-xs text-gray-500">路线三</p>
             </div>
+            <div class="medal-card bg-gray-50 rounded-lg p-3 text-center">
+              <div class="w-12 h-12 rounded-full bg-gray-200 mx-auto flex items-center justify-center">
+                <i class="fa fa-lock text-gray-400"></i>
+              </div>
+              <p class="text-xs mt-2">红色星火向海生</p>
+              <p class="text-xs text-gray-500">路线四</p>
+            </div>
           </div>
         </div>
         
@@ -692,9 +753,85 @@
             "char_02_06": "了解东征军与桂园的历史联系",
             "char_02_07": "记录东征军发动工农群众的事迹",
             "char_02_08": "收集东征军的新闻报道和宣传材料"
+          },
+          quiz: {
+            question: "东征军在潮汕地区的主要活动是什么？",
+            options: ["A.建立根据地", "B.开展政治宣传", "C.进行军事训练", "D.建立交通线"],
+            answer: "B"
           }
         },
-        // 其他点位任务...
+        "loc_02_02": {
+          collective: "了解东江行政公署的历史职能",
+          personal: {
+            "char_02_01": "研究行政公署的组织架构",
+            "char_02_02": "传递行政公署的指令",
+            "char_02_03": "熟悉行政公署的工作流程",
+            "char_02_04": "记录商业政策的实施情况",
+            "char_02_05": "寻找地下活动的历史痕迹",
+            "char_02_06": "了解公署与桂园的联系",
+            "char_02_07": "组织群众参与政务活动",
+            "char_02_08": "收集公署的历史报道"
+          },
+          quiz: {
+            question: "同文学堂曾作为什么机构的办公地点？",
+            options: ["A.县政府", "B.东江行政公署", "C.教育局", "D.警察局"],
+            answer: "B"
+          }
+        },
+        "loc_02_03": {
+          collective: "参观桂园旧址，了解南昌起义军在潮汕的活动",
+          personal: {
+            "char_02_01": "研究起义军的政治工作",
+            "char_02_02": "了解通讯联络工作",
+            "char_02_03": "收集历史文件资料",
+            "char_02_04": "记录商业支援情况",
+            "char_02_05": "寻找地下党活动线索",
+            "char_02_06": "讲述桂园的历史故事",
+            "char_02_07": "组织群众参观活动",
+            "char_02_08": "记录参观感受"
+          },
+          quiz: {
+            question: "桂园旧址曾是谁的办公地点？",
+            options: ["A.周恩来", "B.朱德", "C.贺龙", "D.叶挺"],
+            answer: "A"
+          }
+        },
+        "loc_02_04": {
+          collective: "参观南昌起义纪念馆，重温起义历史",
+          personal: {
+            "char_02_01": "研究起义的政治意义",
+            "char_02_02": "了解起义的通讯保障",
+            "char_02_03": "收集起义相关文件",
+            "char_02_04": "记录起义对商业的影响",
+            "char_02_05": "了解地下党在起义中的作用",
+            "char_02_06": "了解起义与桂园的联系",
+            "char_02_07": "组织群众纪念活动",
+            "char_02_08": "撰写起义报道"
+          },
+          quiz: {
+            question: "南昌起义发生在哪一年？",
+            options: ["A.1926年", "B.1927年", "C.1928年", "D.1929年"],
+            answer: "B"
+          }
+        },
+        "loc_02_05": {
+          collective: "在小公园广场举行集体宣誓仪式",
+          personal: {
+            "char_02_01": "组织宣誓活动",
+            "char_02_02": "传递宣誓誓词",
+            "char_02_03": "记录宣誓活动",
+            "char_02_04": "赞助宣誓活动",
+            "char_02_05": "带领宣誓",
+            "char_02_06": "讲述小公园历史",
+            "char_02_07": "组织群众参与",
+            "char_02_08": "记录活动报道"
+          },
+          quiz: {
+            question: "小公园是汕头哪个历史时期的标志性建筑？",
+            options: ["A.民国时期", "B.改革开放时期", "C.建国初期", "D.近代"],
+            answer: "A"
+          }
+        }
       },
       "route_03": {
         "loc_03_01": {
@@ -707,9 +844,120 @@
             "char_03_05": "了解铁路工人在革命中的贡献",
             "char_03_06": "记录码头工人参与革命活动的事迹",
             "char_03_07": "收集和整理红色交通线的历史档案"
+          },
+          quiz: {
+            question: "中法药房旧址曾作为什么用途？",
+            options: ["A.普通药店", "B.红色交通站", "C.医院", "D.仓库"],
+            answer: "B"
           }
         },
-        // 其他点位任务...
+        "loc_03_02": {
+          collective: "参观中央红色交通线旧址，了解交通线的历史意义",
+          personal: {
+            "char_03_01": "研究交通线的整体布局",
+            "char_03_02": "了解情报传递路线",
+            "char_03_03": "熟悉护送任务流程",
+            "char_03_04": "了解医疗保障工作",
+            "char_03_05": "了解铁路交通的作用",
+            "char_03_06": "记录水上交通情况",
+            "char_03_07": "整理交通线档案"
+          },
+          quiz: {
+            question: "中央红色交通线主要用于什么目的？",
+            options: ["A.商业运输", "B.传递情报和护送人员", "C.军事运输", "D.物资运输"],
+            answer: "B"
+          }
+        },
+        "loc_03_03": {
+          collective: "在西堤公园重温革命历史，举行纪念活动",
+          personal: {
+            "char_03_01": "组织纪念活动",
+            "char_03_02": "收集历史资料",
+            "char_03_03": "安排护送演练",
+            "char_03_04": "提供医疗支持",
+            "char_03_05": "讲述铁路工人故事",
+            "char_03_06": "讲述码头工人故事",
+            "char_03_07": "整理纪念活动档案"
+          },
+          quiz: {
+            question: "西堤公园位于汕头哪个区域？",
+            options: ["A.金平区", "B.龙湖区", "C.澄海区", "D.潮阳区"],
+            answer: "A"
+          }
+        },
+        "loc_03_04": {
+          collective: "参观老火车站旧址，了解潮汕铁路历史",
+          personal: {
+            "char_03_01": "研究铁路运输规划",
+            "char_03_02": "了解情报传递方式",
+            "char_03_03": "安排人员护送",
+            "char_03_04": "提供医疗保障",
+            "char_03_05": "讲述铁路工人贡献",
+            "char_03_06": "协调码头运输",
+            "char_03_07": "整理铁路历史档案"
+          },
+          quiz: {
+            question: "潮汕铁路是中国第一条由谁投资建设的铁路？",
+            options: ["A.政府", "B.华侨", "C.外国公司", "D.商人"],
+            answer: "B"
+          }
+        }
+      },
+      "route_04": {
+        "loc_04_01": {
+          collective: "体验南昌起义军援澄部队登陆场景",
+          personal: {
+            "char_04_01": "指挥模拟登陆作战",
+            "char_04_02": "协调地方接应工作",
+            "char_04_03": "规划海上登陆路线",
+            "char_04_04": "组织群众支援登陆",
+            "char_04_05": "记录登陆历史意义",
+            "char_04_06": "起草登陆作战报告",
+            "char_04_07": "准备应急医疗支援",
+            "char_04_08": "讲述码头革命故事"
+          },
+          quiz: {
+            question: "南昌起义军援澄部队在哪一年登陆后沟码头？",
+            options: ["A.1926年", "B.1927年", "C.1928年", "D.1929年"],
+            answer: "B"
+          }
+        },
+        "loc_04_02": {
+          collective: "模拟策应战备会议",
+          personal: {
+            "char_04_01": "分析敌我态势",
+            "char_04_02": "主持战备会议",
+            "char_04_03": "传递会议情报",
+            "char_04_04": "组织武装力量",
+            "char_04_05": "参与会议讨论",
+            "char_04_06": "起草会议决议",
+            "char_04_07": "保障会议安全",
+            "char_04_08": "讲述会议历史"
+          },
+          quiz: {
+            question: "丽泽斋曾作为什么重要会议的召开地点？",
+            options: ["A.党代会", "B.战备会议", "C.工农代表会", "D.军事会议"],
+            answer: "B"
+          }
+        },
+        "loc_04_03": {
+          collective: "重现中共澄海县第一次党员代表大会场景",
+          personal: {
+            "char_04_01": "部署保卫党代会",
+            "char_04_02": "组织党代会召开",
+            "char_04_03": "传递会议信息",
+            "char_04_04": "发动群众支持",
+            "char_04_05": "参与党代会讨论",
+            "char_04_06": "起草政权文件",
+            "char_04_07": "提供医疗保障",
+            "char_04_08": "讲述政权建立历史"
+          },
+          quiz: {
+            question: "中共澄海县第一次党员代表大会在哪里召开？",
+            options: ["A.后沟码头", "B.丽泽斋", "C.许氏宗祠", "D.县城"],
+            answer: "C"
+          }
+        }
       }
     };
 
@@ -726,6 +974,10 @@
         characterCount: 6,
         difficulty: 4,
         description: "本路线聚焦潮汕抗日英烈与早期革命先驱事迹，通过参观忠烈祠、杨石魂纪念馆和东征军革命史迹陈列馆，深入了解潮汕地区革命历史，缅怀革命先烈的英勇事迹。",
+        maxParticipants: 6,
+        availableTimeSlots: [
+          "09:00", "10:00", "11:00", "14:00", "14:30"
+        ],
         locations: [
           {
             id: "loc_01_01",
@@ -734,7 +986,9 @@
             nextLocation: "loc_01_02",
             transportMode: "公交",
             transportTime: "30分钟",
-            background: "忠烈祠坐落于汕头市中山公园内，始建于1934年，是为纪念在抗日战争中牺牲的潮汕英烈而建。祠内供奉着数百位抗日英烈的牌位，记录着他们为民族独立和人民解放事业英勇献身的光辉事迹。这里是潮汕地区重要的爱国主义教育基地，承载着深厚的红色历史记忆。"
+            background: "忠烈祠坐落于汕头市中山公园内，始建于1934年，是为纪念在抗日战争中牺牲的潮汕英烈而建。祠内供奉着数百位抗日英烈的牌位，记录着他们为民族独立和人民解放事业英勇献身的光辉事迹。这里是潮汕地区重要的爱国主义教育基地，承载着深厚的红色历史记忆。",
+            latitude: 23.3554,
+            longitude: 116.6758
           },
           {
             id: "loc_01_02",
@@ -743,7 +997,9 @@
             nextLocation: "loc_01_03",
             transportMode: "骑行",
             transportTime: "14分钟",
-            background: "【剧情任务】地下交通员与革命史官需配对完成任务：交通员需要将收集到的情报安全传递给革命史官，在传递过程中需使用暗语和暗号。请两组人马相互配合，完成情报交接任务。"
+            background: "【剧情任务】地下交通员与革命史官需配对完成任务：交通员需要将收集到的情报安全传递给革命史官，在传递过程中需使用暗语和暗号。请两组人马相互配合，完成情报交接任务。",
+            latitude: 23.3612,
+            longitude: 116.6823
           },
           {
             id: "loc_01_03",
@@ -751,7 +1007,9 @@
             type: "终点",
             transportMode: "",
             transportTime: "",
-            background: "【任务】全体参与'红色问答'挑战，答对题目可获得红色研学印章！"
+            background: "【任务】全体参与'红色问答'挑战，答对题目可获得红色研学印章！",
+            latitude: 23.3645,
+            longitude: 116.6867
           }
         ],
         characters: [
@@ -805,6 +1063,10 @@
         characterCount: 8,
         difficulty: 3,
         description: "本路线以东征和南昌起义为主题，通过参观东征馆、同文学堂、桂园、起义纪念馆和小公园，重现革命先辈们在潮汕地区开展革命活动的历史场景，感受革命星火燎原之势。",
+        maxParticipants: 8,
+        availableTimeSlots: [
+          "09:00", "10:00", "11:00", "14:00", "14:30"
+        ],
         locations: [
           {
             id: "loc_02_01",
@@ -812,7 +1074,9 @@
             type: "起点",
             nextLocation: "loc_02_02",
             transportMode: "骑行",
-            transportTime: "6分钟"
+            transportTime: "6分钟",
+            latitude: 23.3645,
+            longitude: 116.6867
           },
           {
             id: "loc_02_02",
@@ -820,7 +1084,9 @@
             type: "中间点",
             nextLocation: "loc_02_03",
             transportMode: "骑行",
-            transportTime: "5分钟"
+            transportTime: "5分钟",
+            latitude: 23.3668,
+            longitude: 116.6912
           },
           {
             id: "loc_02_03",
@@ -828,7 +1094,9 @@
             type: "中间点",
             nextLocation: "loc_02_04",
             transportMode: "骑行",
-            transportTime: "4分钟"
+            transportTime: "4分钟",
+            latitude: 23.3685,
+            longitude: 116.6935
           },
           {
             id: "loc_02_04",
@@ -836,14 +1104,18 @@
             type: "中间点",
             nextLocation: "loc_02_05",
             transportMode: "步行",
-            transportTime: "5分钟"
+            transportTime: "5分钟",
+            latitude: 23.3695,
+            longitude: 116.6967
           },
           {
             id: "loc_02_05",
             name: "小公园",
             type: "终点",
             transportMode: "",
-            transportTime: ""
+            transportTime: "",
+            latitude: 23.3705,
+            longitude: 116.7012
           }
         ],
         characters: [
@@ -909,6 +1181,10 @@
         characterCount: 7,
         difficulty: 4,
         description: "本路线以隐秘的红色交通线为主题，通过参观小公园、交通线旧址、西堤公园和火车站，重现革命战争年代地下工作者冒着生命危险传递情报、护送革命同志的英勇事迹。",
+        maxParticipants: 7,
+        availableTimeSlots: [
+          "09:00", "10:00", "11:00", "14:00", "14:30"
+        ],
         locations: [
           {
             id: "loc_03_01",
@@ -916,7 +1192,9 @@
             type: "起点",
             nextLocation: "loc_03_02",
             transportMode: "步行",
-            transportTime: "3分钟"
+            transportTime: "3分钟",
+            latitude: 23.3705,
+            longitude: 116.7012
           },
           {
             id: "loc_03_02",
@@ -924,7 +1202,9 @@
             type: "中间点",
             nextLocation: "loc_03_03",
             transportMode: "骑行",
-            transportTime: "4分钟"
+            transportTime: "4分钟",
+            latitude: 23.3725,
+            longitude: 116.7035
           },
           {
             id: "loc_03_03",
@@ -932,14 +1212,18 @@
             type: "中间点",
             nextLocation: "loc_03_04",
             transportMode: "骑行/步行",
-            transportTime: "15分钟/20分钟"
+            transportTime: "15分钟/20分钟",
+            latitude: 23.3758,
+            longitude: 116.7068
           },
           {
             id: "loc_03_04",
             name: "潮汕铁路汕头老火车站旧址",
             type: "终点",
             transportMode: "",
-            transportTime: ""
+            transportTime: "",
+            latitude: 23.3785,
+            longitude: 116.7105
           }
         ],
         characters: [
@@ -984,6 +1268,107 @@
             name: "红色档案管理员",
             avatar: "👤",
             skill: "擅长整理和保护重要文件"
+          }
+        ],
+        completedCount: 0
+      },
+      {
+        id: "route_04",
+        title: "红色星火向海生——潮汕七日红与澄海革命策应",
+        color: "#3B82F6",
+        coverImage: "https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e5e9711327c54091aff58149e95de0a4~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260504000332B3A91B0BC69D2B3BFEA7&rrcfp=f06b921b&x-expires=1780416281&x-signature=womjBztiVll65ZjzH%2F%2FkAhhAz6k%3D",
+        totalDistance: "约3公里（步行+骑行）",
+        estimatedTime: "3-4小时",
+        locationCount: 3,
+        characterCount: 8,
+        difficulty: 4,
+        description: "本路线以'潮汕七日红'为主题，通过参观后沟红色码头、丽泽斋和许氏宗祠，体验南昌起义军援澄部队登陆、策应战备会议，以及中共澄海县第一次党员代表大会召开三大历史场景，感受'三日红'的壮烈历史。",
+        maxParticipants: 8,
+        availableTimeSlots: [
+          "09:00", "10:00", "11:00", "14:00", "14:30"
+        ],
+        locations: [
+          {
+            id: "loc_04_01",
+            name: "后沟红色码头",
+            type: "起点",
+            nextLocation: "loc_04_02",
+            transportMode: "骑行",
+            transportTime: "10分钟",
+            background: "后沟红色码头是南昌起义军援澄部队登陆的重要地点，见证了潮汕七日红的光辉历史。1927年，南昌起义军在此登陆，与澄海地方武装会合，开展革命活动。",
+            latitude: 23.4467,
+            longitude: 116.7658
+          },
+          {
+            id: "loc_04_02",
+            name: "丽泽斋",
+            type: "中间点",
+            nextLocation: "loc_04_03",
+            transportMode: "步行",
+            transportTime: "5分钟",
+            background: "丽泽斋是中共澄海县委早期活动地点，曾在这里召开策应战备会议，部署武装斗争，为澄海红色政权的建立奠定了基础。",
+            latitude: 23.4458,
+            longitude: 116.7682
+          },
+          {
+            id: "loc_04_03",
+            name: "许氏宗祠（荆祖祠）",
+            type: "终点",
+            transportMode: "",
+            transportTime: "",
+            background: "许氏宗祠（荆祖祠）是中共澄海县第一次党员代表大会召开地点，这次会议标志着澄海第一个红色政权的建立，是潮汕革命史上的重要里程碑。",
+            latitude: 23.4445,
+            longitude: 116.7705
+          }
+        ],
+        characters: [
+          {
+            id: "char_04_01",
+            name: "起义军登陆指挥员",
+            avatar: "👤",
+            skill: "指挥部队登陆作战"
+          },
+          {
+            id: "char_04_02",
+            name: "澄海县委代表",
+            avatar: "👤",
+            skill: "协调地方武装力量"
+          },
+          {
+            id: "char_04_03",
+            name: "海上交通员",
+            avatar: "👤",
+            skill: "熟悉海上航线"
+          },
+          {
+            id: "char_04_04",
+            name: "农民自卫军战士",
+            avatar: "👤",
+            skill: "了解地方民情"
+          },
+          {
+            id: "char_04_05",
+            name: "党员代表",
+            avatar: "👤",
+            skill: "参与党代会讨论"
+          },
+          {
+            id: "char_04_06",
+            name: "红色政权文书",
+            avatar: "👤",
+            skill: "起草革命文件"
+          },
+          {
+            id: "char_04_07",
+            name: "战地医护员",
+            avatar: "👤",
+            skill: "提供医疗支援"
+          },
+          {
+            id: "char_04_08",
+            name: "历史见证者",
+            avatar: "👤",
+            skill: "讲述革命故事"
           }
         ],
         completedCount: 0
@@ -1282,6 +1667,10 @@
             <span>共${route.locationCount}个点位</span>
           </div>
           <div class="flex items-center mr-4 mb-2">
+            <i class="fa fa-users text-primary mr-1"></i>
+            <span>最多${route.maxParticipants}人</span>
+          </div>
+          <div class="flex items-center mr-4 mb-2">
             <i class="fa fa-clock-o text-primary mr-1"></i>
             <span>${route.estimatedTime}</span>
           </div>
@@ -1339,8 +1728,8 @@
           <div>
             <p class="text-sm text-gray-500">已有 <span class="font-bold text-primary">${route.completedCount}</span> 人完成</p>
           </div>
-          <button class="start研学-btn bg-primary text-white px-6 py-2 rounded-full font-medium" data-route-id="${route.id}">
-            开始研学
+          <button class="booking-btn bg-primary text-white px-6 py-2 rounded-full font-medium" data-route-id="${route.id}">
+            立即预约
           </button>
         </div>
       `;
@@ -1348,13 +1737,285 @@
       routeDetailContent.innerHTML = html;
       showPage('route-detail-page');
       
-      // 添加开始研学按钮点击事件
-      document.querySelector('.start研学-btn').addEventListener('click', function() {
+      // 添加预约按钮点击事件
+      document.querySelector('.booking-btn').addEventListener('click', function() {
         const routeId = this.dataset.routeId;
-        loadCharacterSelect(routeId);
+        showBookingModal(routeId);
       });
     }
 
+    // 预约记录数据
+    let bookingRecords = [];
+    
+    // 加载预约记录
+    function loadBookingRecords() {
+      const saved = localStorage.getItem('redtour_bookings');
+      if (saved) {
+        bookingRecords = JSON.parse(saved);
+      }
+    }
+    
+    // 保存预约记录
+    function saveBookingRecords() {
+      localStorage.setItem('redtour_bookings', JSON.stringify(bookingRecords));
+    }
+    
+    // 显示预约弹窗
+    function showBookingModal(routeId) {
+      const route = routeData.find(r => r.id === routeId);
+      if (!route) return;
+      
+      loadBookingRecords();
+      
+      // 获取未来7天的日期
+      const dates = getNextSevenDays();
+      
+      // 创建预约弹窗
+      const bookingModal = document.createElement('div');
+      bookingModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50';
+      bookingModal.innerHTML = `
+        <div class="bg-white rounded-t-2xl w-full max-w-md p-6 animate-slide-up">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold">预约研学</h3>
+            <button id="booking-close-btn" class="text-gray-500 hover:text-gray-700">
+              <i class="fa fa-times text-xl"></i>
+            </button>
+          </div>
+          
+          <div class="mb-4">
+            <p class="font-medium text-gray-800">${route.title}</p>
+            <p class="text-sm text-gray-500">最多${route.maxParticipants}人 · ${route.estimatedTime}</p>
+          </div>
+          
+          <!-- 日期选择 -->
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">选择日期</label>
+            <div class="flex gap-2 overflow-x-auto pb-2" id="date-selector">
+              ${dates.map((date, index) => `
+                <div class="date-option flex-shrink-0 w-16 text-center p-2 rounded-lg cursor-pointer ${index === 0 ? 'bg-primary text-white' : 'bg-gray-100'}">
+                  <div class="text-xs">${date.weekday}</div>
+                  <div class="text-lg font-bold">${date.day}</div>
+                  <div class="text-xs">${date.month}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <!-- 时段选择 -->
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">选择时段</label>
+            <div class="grid grid-cols-3 gap-2" id="time-slot-selector">
+              ${route.availableTimeSlots.map(slot => {
+                const isAvailable = isTimeSlotAvailable(routeId, getTodayString(), slot);
+                return `
+                  <button class="time-slot-btn py-2 px-3 rounded-lg text-sm ${isAvailable ? 'bg-gray-100 text-gray-800' : 'bg-gray-300 text-gray-500 cursor-not-allowed'} ${slot === '09:00' ? 'ring-2 ring-primary' : ''}" data-slot="${slot}" ${!isAvailable ? 'disabled' : ''}>
+                    ${slot}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          
+          <!-- 人数选择 -->
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">预约人数</label>
+            <div class="flex items-center justify-between">
+              <button id="decrease-btn" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <i class="fa fa-minus"></i>
+              </button>
+              <span id="participant-count" class="text-2xl font-bold">1</span>
+              <button id="increase-btn" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <i class="fa fa-plus"></i>
+              </button>
+            </div>
+            <p class="text-xs text-gray-500 text-center mt-2">最多${route.maxParticipants}人</p>
+          </div>
+          
+          <button id="confirm-booking-btn" class="w-full bg-primary text-white py-3 rounded-lg font-bold">
+            确认预约
+          </button>
+        </div>
+      `;
+      
+      document.body.appendChild(bookingModal);
+      
+      // 绑定事件
+      document.getElementById('booking-close-btn').addEventListener('click', () => {
+        document.body.removeChild(bookingModal);
+      });
+      
+      // 日期选择
+      document.querySelectorAll('.date-option').forEach((option, index) => {
+        option.addEventListener('click', () => {
+          document.querySelectorAll('.date-option').forEach(opt => opt.classList.remove('bg-primary', 'text-white'));
+          option.classList.add('bg-primary', 'text-white');
+          updateTimeSlots(routeId, dates[index].dateStr);
+        });
+      });
+      
+      // 人数增减
+      let participantCount = 1;
+      document.getElementById('decrease-btn').addEventListener('click', () => {
+        if (participantCount > 1) {
+          participantCount--;
+          document.getElementById('participant-count').textContent = participantCount;
+        }
+      });
+      document.getElementById('increase-btn').addEventListener('click', () => {
+        if (participantCount < route.maxParticipants) {
+          participantCount++;
+          document.getElementById('participant-count').textContent = participantCount;
+        }
+      });
+      
+      // 确认预约
+      document.getElementById('confirm-booking-btn').addEventListener('click', () => {
+        const selectedDate = document.querySelector('.date-option.bg-primary');
+        const selectedTime = document.querySelector('.time-slot-btn.ring-2');
+        
+        if (!selectedDate || !selectedTime) {
+          alert('请选择日期和时段');
+          return;
+        }
+        
+        const dateStr = dates[Array.from(document.querySelectorAll('.date-option')).indexOf(selectedDate)].dateStr;
+        const timeSlot = selectedTime.dataset.slot;
+        
+        createBooking(routeId, dateStr, timeSlot, participantCount);
+        document.body.removeChild(bookingModal);
+      });
+    }
+    
+    // 获取未来7天的日期
+    function getNextSevenDays() {
+      const days = [];
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const months = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+      
+      for (let i = 0; i < 7; i++) {
+        const date = new Date();
+        date.setDate(date.getDate() + i);
+        
+        days.push({
+          dateStr: date.toISOString().split('T')[0],
+          weekday: weekdays[date.getDay()],
+          day: date.getDate(),
+          month: months[date.getMonth()]
+        });
+      }
+      
+      return days;
+    }
+    
+    // 获取今天的日期字符串
+    function getTodayString() {
+      return new Date().toISOString().split('T')[0];
+    }
+    
+    // 检查时段是否可用
+    function isTimeSlotAvailable(routeId, dateStr, timeSlot) {
+      const bookings = bookingRecords.filter(b => b.routeId === routeId && b.date === dateStr && b.timeSlot === timeSlot);
+      const route = routeData.find(r => r.id === routeId);
+      
+      const totalParticipants = bookings.reduce((sum, b) => sum + b.participants, 0);
+      return totalParticipants < route.maxParticipants;
+    }
+    
+    // 更新时段显示
+    function updateTimeSlots(routeId, dateStr) {
+      const route = routeData.find(r => r.id === routeId);
+      const selector = document.getElementById('time-slot-selector');
+      
+      selector.innerHTML = route.availableTimeSlots.map(slot => {
+        const isAvailable = isTimeSlotAvailable(routeId, dateStr, slot);
+        return `
+          <button class="time-slot-btn py-2 px-3 rounded-lg text-sm ${isAvailable ? 'bg-gray-100 text-gray-800' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}" data-slot="${slot}" ${!isAvailable ? 'disabled' : ''}>
+            ${slot}
+          </button>
+        `;
+      }).join('');
+      
+      // 添加时段点击事件
+      document.querySelectorAll('.time-slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!btn.disabled) {
+            document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('ring-2', 'ring-primary'));
+            btn.classList.add('ring-2', 'ring-primary');
+          }
+        });
+      });
+    }
+    
+    // 创建预约
+    function createBooking(routeId, dateStr, timeSlot, participants) {
+      const route = routeData.find(r => r.id === routeId);
+      
+      const booking = {
+        id: Date.now().toString(),
+        routeId: routeId,
+        routeTitle: route.title,
+        date: dateStr,
+        timeSlot: timeSlot,
+        participants: participants,
+        userName: userData.name,
+        createdAt: new Date().toISOString(),
+        status: 'confirmed'
+      };
+      
+      bookingRecords.push(booking);
+      saveBookingRecords();
+      
+      // 显示预约成功弹窗
+      showBookingSuccessModal(booking);
+    }
+    
+    // 显示预约成功弹窗
+    function showBookingSuccessModal(booking) {
+      const successModal = document.createElement('div');
+      successModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+      successModal.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 mx-4 max-w-sm w-full text-center animate-bounce-in">
+          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa fa-check-circle text-4xl text-green-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">预约成功！</h3>
+          <p class="text-gray-600 mb-4">您已成功预约 ${booking.routeTitle}</p>
+          
+          <div class="bg-gray-50 rounded-lg p-4 mb-6 text-left">
+            <div class="flex justify-between mb-2">
+              <span class="text-gray-500">日期</span>
+              <span class="font-medium">${formatDate(booking.date)}</span>
+            </div>
+            <div class="flex justify-between mb-2">
+              <span class="text-gray-500">时段</span>
+              <span class="font-medium">${booking.timeSlot}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">人数</span>
+              <span class="font-medium">${booking.participants}人</span>
+            </div>
+          </div>
+          
+          <button id="success-close-btn" class="bg-primary text-white px-6 py-3 rounded-lg font-bold w-full">
+            确定
+          </button>
+        </div>
+      `;
+      
+      document.body.appendChild(successModal);
+      
+      document.getElementById('success-close-btn').addEventListener('click', () => {
+        document.body.removeChild(successModal);
+      });
+    }
+    
+    // 格式化日期
+    function formatDate(dateStr) {
+      const date = new Date(dateStr);
+      const months = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+      return `${date.getFullYear()}年${months[date.getMonth()]}${date.getDate()}日`;
+    }
+    
     // 加载角色选择页面
     function loadCharacterSelect(routeId) {
       const route = routeData.find(r => r.id === routeId);
@@ -1458,12 +2119,139 @@
       // 显示任务中心页面
       showPage('task-center-page');
       
+      // 启动LBS位置监听
+      startLocationTracking();
+      
       // 如果当前点位有背景介绍，弹出背景介绍弹窗
       if (currentLocation.background) {
         setTimeout(() => {
           showBackgroundModal(currentLocation.name, currentLocation.background);
         }, 500);
       }
+    }
+    
+    // 计算两点之间的距离（单位：米）
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371000; // 地球半径（米）
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = 
+        Math.sin(dLat/2) * Math.sin(dLat/2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+        Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    }
+    
+    // 当前位置
+    let currentLatitude = null;
+    let currentLongitude = null;
+    let locationWatchId = null;
+    let hasCheckedIn = {}; // 记录已签到的点位
+    
+    // 启动位置监听
+    function startLocationTracking() {
+      if (navigator.geolocation) {
+        // 获取当前位置
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            currentLatitude = position.coords.latitude;
+            currentLongitude = position.coords.longitude;
+            checkProximity();
+          },
+          (error) => {
+            console.error('获取位置失败:', error);
+            alert('无法获取位置，请检查定位权限');
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+        
+        // 持续监听位置变化
+        locationWatchId = navigator.geolocation.watchPosition(
+          (position) => {
+            currentLatitude = position.coords.latitude;
+            currentLongitude = position.coords.longitude;
+            checkProximity();
+          },
+          (error) => {
+            console.error('位置监听失败:', error);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
+        );
+      } else {
+        alert('您的浏览器不支持地理定位功能');
+      }
+    }
+    
+    // 停止位置监听
+    function stopLocationTracking() {
+      if (locationWatchId !== null) {
+        navigator.geolocation.clearWatch(locationWatchId);
+        locationWatchId = null;
+      }
+    }
+    
+    // 检查是否到达点位附近
+    function checkProximity() {
+      if (!userData.currentRoute || !currentLatitude || !currentLongitude) {
+        return;
+      }
+      
+      const route = routeData.find(r => r.id === userData.currentRoute);
+      const currentLocation = route.locations[userData.currentLocationIndex];
+      
+      // 如果当前点位已经签到过，跳过
+      if (hasCheckedIn[currentLocation.id]) {
+        return;
+      }
+      
+      // 计算距离
+      const distance = calculateDistance(
+        currentLatitude,
+        currentLongitude,
+        currentLocation.latitude,
+        currentLocation.longitude
+      );
+      
+      // 如果距离小于50米，自动签到
+      if (distance < 50) {
+        hasCheckedIn[currentLocation.id] = true;
+        showCheckInSuccess(currentLocation.name, distance);
+        
+        // 如果不是最后一个点位，自动跳转到下一个点位
+        if (userData.currentLocationIndex < route.locations.length - 1) {
+          setTimeout(() => {
+            goToNextLocation();
+          }, 2000);
+        }
+      }
+    }
+    
+    // 显示签到成功弹窗
+    function showCheckInSuccess(locationName, distance) {
+      // 创建弹窗
+      const checkInModal = document.createElement('div');
+      checkInModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+      checkInModal.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 mx-4 max-w-sm w-full text-center animate-bounce-in">
+          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa fa-check-circle text-4xl text-green-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">签到成功！</h3>
+          <p class="text-gray-600 mb-4">您已到达 <span class="text-primary font-bold">${locationName}</span></p>
+          <p class="text-sm text-gray-500 mb-6">距离目标点位：<span class="text-primary font-bold">${Math.round(distance)}米</span></p>
+          <button id="check-in-close-btn" class="bg-primary text-white px-6 py-3 rounded-lg font-bold w-full">
+            开始任务
+          </button>
+        </div>
+      `;
+      
+      document.body.appendChild(checkInModal);
+      
+      // 添加关闭事件
+      document.getElementById('check-in-close-btn').addEventListener('click', () => {
+        document.body.removeChild(checkInModal);
+      });
     }
 
     // 更新我的页面

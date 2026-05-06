@@ -28,6 +28,16 @@ const mockRoutes = [
     locationCount: 4,
     estimatedTime: "3-4小时",
     completedCount: 0
+  },
+  {
+    id: "route_04",
+    title: "红色星火向海生",
+    titlePart1: "红色星火",
+    titlePart2: "向海生",
+    color: "#1E90FF",
+    locationCount: 3,
+    estimatedTime: "3-4小时",
+    completedCount: 0
   }
 ]
 
